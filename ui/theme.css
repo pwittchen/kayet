@@ -388,14 +388,76 @@ button:focus-visible {
 }
 
 .tree-header {
-  padding: 0 8px 6px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  padding: 0 0 6px 8px;
+  box-sizing: content-box;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+.tree-title {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* File type filter: an icon shown on hover; while filtering, the type (".md") and a clear ×. */
+.tree-filter,
+.tree-filter-clear {
+  flex: 0 0 auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  color: var(--text-muted);
+  border-radius: 4px;
+  transition: opacity var(--fade), color var(--fade), background-color var(--fade);
+}
+
+.tree-filter {
+  opacity: 0;
+}
+
+/* Several types are listed (".md, .rs") and cut short when they don't fit. */
+.tree-filter.on {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 65%;
+  padding: 0 5px;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+  background: var(--pill);
+  opacity: 1;
+}
+
+.tree-header:hover .tree-filter,
+.tree-filter:focus-visible,
+.tree-filter[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.tree-filter:hover,
+.tree-filter[aria-expanded="true"],
+.tree-filter-clear:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.tree-empty {
+  padding: 4px 8px;
+  color: var(--text-muted);
 }
 
 .tree-row {
@@ -1507,6 +1569,14 @@ body.presenting #edge-handle {
   padding: 5px 28px 5px 10px;
   white-space: nowrap;
   border-radius: var(--radius);
+}
+
+/* A muted hint (e.g. a count) on the right, before the check mark. */
+.dropdown-list li .hint {
+  float: right;
+  margin-left: 16px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .dropdown-list li[aria-selected="true"] {

@@ -1,7 +1,20 @@
 // A dropdown drawn like kayet's own controls: a field-like button and a floating list styled
 // like the command palette (in place of the native <select> and its system popup menu).
 
-export type DropdownOption = [value: string, label: string];
+/** A choice: its value, its label and an optional muted hint shown on the right (e.g. a count). */
+export type DropdownOption = [value: string, label: string, hint?: string];
+
+export interface DropdownHooks {
+  /** Fetches fresh options each time the list is about to open. */
+  load?: () => Promise<DropdownOption[]>;
+  /**
+   * For a list of several choices at once: whether a value is checked. The caller then keeps the
+   * choices and draws the button; `onChange` gets the picked value each time.
+   */
+  checked?: (value: string) => boolean;
+  /** Whether picking `value` leaves the list open (to pick more). */
+  keepOpen?: (value: string) => boolean;
+}
 
 export class Dropdown {
   /** The button that shows the current choice and opens the list. */
@@ -21,17 +34,18 @@ export class Dropdown {
   constructor(
     private options: DropdownOption[],
     private readonly onChange: (value: string) => void,
+    private readonly hooks: DropdownHooks = {},
   ) {
     this.el = document.createElement("button");
     this.el.type = "button";
     this.el.className = "dropdown";
     this.el.setAttribute("aria-haspopup", "listbox");
     this.el.setAttribute("aria-expanded", "false");
-    this.el.addEventListener("click", () => (this.list ? this.hide() : this.show()));
+    this.el.addEventListener("click", () => (this.list ? this.hide() : void this.reveal()));
     this.el.addEventListener("keydown", (e) => {
       if (this.list || !["ArrowDown", "ArrowUp"].includes(e.key)) return;
       e.preventDefault();
-      this.show();
+      void this.reveal();
     });
   }
 
@@ -60,6 +74,16 @@ export class Dropdown {
     if (disabled) this.hide();
   }
 
+  /** Opens the list, with fresh options when there is a `load` hook. */
+  async reveal(): Promise<void> {
+    if (this.hooks.load) {
+      const options = await this.hooks.load();
+      if (this.list) return;
+      this.options = options;
+    }
+    this.show();
+  }
+
   show(): void {
     if (this.list || this.el.disabled) return;
     const list = document.createElement("ul");
@@ -68,13 +92,19 @@ export class Dropdown {
     list.tabIndex = -1;
     this.highlighted = Math.max(
       0,
-      this.options.findIndex(([v]) => v === this.current),
+      this.options.findIndex(([v]) => this.isChecked(v)),
     );
-    this.options.forEach(([value, label], i) => {
+    this.options.forEach(([value, label, hint], i) => {
       const item = document.createElement("li");
       item.setAttribute("role", "option");
       item.textContent = label;
-      item.setAttribute("aria-checked", String(value === this.current));
+      if (hint) {
+        const muted = document.createElement("span");
+        muted.className = "hint";
+        muted.textContent = hint;
+        item.append(muted);
+      }
+      item.setAttribute("aria-checked", String(this.isChecked(value)));
       item.addEventListener("pointermove", () => this.highlight(i));
       item.addEventListener("click", () => this.pick(i));
       list.append(item);
@@ -130,10 +160,22 @@ export class Dropdown {
     items[this.highlighted].scrollIntoView?.({ block: "nearest" });
   }
 
+  private isChecked(value: string): boolean {
+    return this.hooks.checked ? this.hooks.checked(value) : value === this.current;
+  }
+
   private pick(i: number): void {
     const [value] = this.options[i];
+    if (this.hooks.keepOpen?.(value)) {
+      this.onChange(value);
+      [...(this.list?.children ?? [])].forEach((item, n) =>
+        item.setAttribute("aria-checked", String(this.isChecked(this.options[n][0]))),
+      );
+      return;
+    }
     this.hide();
     this.el.focus();
+    if (this.hooks.checked) return this.onChange(value);
     if (value === this.current) return;
     this.value = value;
     this.onChange(value);

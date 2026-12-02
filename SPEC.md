@@ -307,6 +307,15 @@ keyboard shortcut (`⌘\` for the file tree, `⌘⇧P` for the preview) and hidd
 - Shows the workspace root name as a muted header.
 - Directories first, then files, both alphabetical (case-insensitive).
 - Hidden files (dotfiles) not shown by default; toggle in config.
+- File type filter: hovering the header reveals a small filter icon at its right. It opens a
+  palette-like list of the file types (extensions) found in the workspace — the files the file
+  finder lists (see 5.5) — each with its file count muted on the right, after **All Files**.
+  Several types can be chosen: picking a type checks it (or unchecks it again) and leaves the list
+  open; `Esc` or a click outside closes it. The tree then shows only files of the checked types and
+  the folders holding them (folders keep their expanded state); the header shows the types
+  (`.md, .rs`, cut short with an ellipsis when they don't fit) on a subtle pill, followed by a ×
+  that clears the filter. **All Files**, the × or `Esc` in the tree clear it; changing the
+  workspace resets it. With nothing left to show, a muted "No .md files" takes the rows' place.
 - Expand/collapse folders with click or `→` / `←`; open files with click or `Enter`.
 - Double-clicking a file name renames it inline (`Enter` confirms, `Esc` cancels).
 - Active file is highlighted with a subtle background pill.

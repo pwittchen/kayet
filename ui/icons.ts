@@ -57,6 +57,7 @@ export const icons = {
   ),
   lineNumbers: svg(`<path d="M2 4h1.5M2 8h1.5M2 12h1.5M6.25 4h7.75M6.25 8h5.5M6.25 12h7"/>`),
   cursor: svg(`<path d="M5.75 2.25c1.25 0 2.25.5 2.25 1.5 0-1 1-1.5 2.25-1.5M5.75 13.75c1.25 0 2.25-.5 2.25-1.5 0 1 1 1.5 2.25 1.5M8 3.75v8.5M6.25 8h3.5"/>`),
+  filter: `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 2.5h8.5M3.5 6h5M5.25 9.5h1.5"/></svg>`,
   close: `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>`,
   chevron: `<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 2.25 6.5 5 3.75 7.75"/></svg>`,
 };

@@ -15,13 +15,20 @@ vi.mock("./api", async (importOriginal) => ({
     listDir: vi.fn(async (dir: string): Promise<Entry[]> =>
       (FS[dir] ?? []).map(([name, is_dir]) => ({ name, path: `${dir}/${name}`, is_dir })),
     ),
+    listFiles: vi.fn(async (): Promise<string[]> => {
+      const files: string[] = [];
+      const walk = (dir: string) =>
+        (FS[dir] ?? []).forEach(([name, isDir]) => (isDir ? walk(`${dir}/${name}`) : files.push(`${dir}/${name}`)));
+      walk("/ws");
+      return files;
+    }),
     trash: vi.fn(() => Promise.resolve()),
     showContextMenu: vi.fn(() => Promise.resolve()),
   },
 }));
 
 import { api } from "./api";
-import { FileTree, TreeCallbacks } from "./tree";
+import { FileTree, fileType, fileTypes, TreeCallbacks } from "./tree";
 
 let el: HTMLElement;
 let cb: { [K in keyof TreeCallbacks]: ReturnType<typeof vi.fn<TreeCallbacks[K]>> };
@@ -231,5 +238,90 @@ describe("other keys", () => {
     expect(await press("Enter")).toBe(false);
     expect(el.querySelector("input.tree-input")).not.toBeNull();
     expect(cb.openFile).not.toHaveBeenCalled();
+  });
+});
+
+describe("file type filter", () => {
+  const options = () =>
+    [...document.querySelectorAll<HTMLElement>(".dropdown-list li")].map((li) => li.textContent);
+  const openMenu = async () => {
+    el.querySelector<HTMLButtonElement>(".tree-filter")!.click();
+    await flush();
+  };
+  const pick = async (label: string) => {
+    if (!document.querySelector(".dropdown-list")) await openMenu();
+    [...document.querySelectorAll<HTMLElement>(".dropdown-list li")].find((li) => li.firstChild?.textContent === label)!.click();
+    await flush();
+  };
+
+  it("finds the types of a file name", () => {
+    expect(fileType("a.MD")).toBe("md");
+    expect(fileType("x.tar.gz")).toBe("gz");
+    expect(fileType(".gitignore")).toBe("");
+    expect(fileType("Makefile")).toBe("");
+    expect(fileType("trailing.")).toBe("");
+    expect(fileTypes(["/a/x.md", "/a/.env", "/b/y.rs", "/b/z.MD"])).toEqual([
+      ["md", 2],
+      ["rs", 1],
+    ]);
+  });
+
+  it("offers the workspace's file types with counts", async () => {
+    await openMenu();
+    expect(options()).toEqual(["All Files", ".md4", ".rs1"]);
+  });
+
+  it("shows only files of the chosen type and the folders holding them", async () => {
+    await pick(".rs");
+    expect(visibleRows()).toEqual(["/ws/src"]);
+    expect(el.querySelector(".tree-filter")!.textContent).toBe(".rs");
+    await press("ArrowDown");
+    await press("ArrowRight");
+    expect(visibleRows()).toEqual(["/ws/src", "/ws/src/main.rs"]);
+  });
+
+  it("is cleared by the × button, All Files or Escape", async () => {
+    const all = ["/ws/docs", "/ws/src", "/ws/a.md", "/ws/b.md"];
+    await pick(".md");
+    expect(visibleRows()).toEqual(["/ws/docs", "/ws/a.md", "/ws/b.md"]);
+    el.querySelector<HTMLButtonElement>(".tree-filter-clear")!.click();
+    await flush();
+    expect(visibleRows()).toEqual(all);
+    expect(el.querySelector(".tree-filter-clear")).toBeNull();
+
+    await pick(".md");
+    await pick("All Files");
+    expect(visibleRows()).toEqual(all);
+
+    await pick(".md");
+    el.focus();
+    expect(await press("Escape")).toBe(true);
+    expect(visibleRows()).toEqual(all);
+    expect(await press("Escape")).toBe(false);
+  });
+
+  it("combines several types; picking a type again removes it", async () => {
+    await pick(".rs");
+    [...document.querySelectorAll<HTMLElement>(".dropdown-list li")].find((li) => li.firstChild?.textContent === ".md")!.click();
+    await flush();
+    // The list stays open while types are picked, with each picked type checked.
+    const checked = () =>
+      [...document.querySelectorAll<HTMLElement>(".dropdown-list li[aria-checked=true]")].map((li) => li.firstChild?.textContent);
+    expect(checked()).toEqual([".md", ".rs"]);
+    expect(tree.fileFilter).toEqual(["md", "rs"]);
+    expect(el.querySelector(".tree-filter")!.textContent).toBe(".md, .rs");
+    expect(visibleRows()).toEqual(["/ws/docs", "/ws/src", "/ws/a.md", "/ws/b.md"]);
+
+    [...document.querySelectorAll<HTMLElement>(".dropdown-list li")].find((li) => li.firstChild?.textContent === ".md")!.click();
+    await flush();
+    expect(checked()).toEqual([".rs"]);
+    expect(visibleRows()).toEqual(["/ws/src"]);
+  });
+
+  it("is reset when the workspace changes", async () => {
+    await pick(".rs");
+    await tree.setRoot("/ws");
+    expect(tree.fileFilter).toEqual([]);
+    expect(visibleRows()).toHaveLength(4);
   });
 });

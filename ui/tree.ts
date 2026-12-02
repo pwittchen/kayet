@@ -1,7 +1,9 @@
-// File tree: lazy directory loading, keyboard navigation, inline create/rename (incl. double-click), context menu.
+// File tree: lazy directory loading, keyboard navigation, inline create/rename (incl. double-click), context menu,
+// filtering by file type.
 
 import { api, basename, dirname, Entry, isWithin, join } from "./api";
 import { confirmTrash } from "./dialog";
+import { Dropdown, DropdownOption } from "./dropdown";
 import { icons } from "./icons";
 
 export interface TreeCallbacks {
@@ -22,6 +24,22 @@ interface Row {
   depth: number;
 }
 
+/** The file type of a file name: its extension, lower-cased (`""` for none or a bare dotfile). */
+export function fileType(name: string): string {
+  const dot = name.lastIndexOf(".");
+  return dot > 0 && dot < name.length - 1 ? name.slice(dot + 1).toLowerCase() : "";
+}
+
+/** The file types among `files` with how many files have each, ordered by name. */
+export function fileTypes(files: string[]): [type: string, count: number][] {
+  const counts = new Map<string, number>();
+  for (const file of files) {
+    const type = fileType(basename(file));
+    if (type) counts.set(type, (counts.get(type) ?? 0) + 1);
+  }
+  return [...counts].sort(([a], [b]) => a.localeCompare(b));
+}
+
 export class FileTree {
   private root = "";
   private readonly children = new Map<string, Entry[]>();
@@ -31,11 +49,25 @@ export class FileTree {
   private active: string | null = null;
   private editing: Editing | null = null;
   private menuTarget: Entry | null = null;
+  /** The file types shown (none: all files), and the folders holding files of those types. */
+  private filter = new Set<string>();
+  private filterDirs = new Set<string>();
+  /** Picking a type toggles it (the list stays open); All Files (`""`) clears the filter. */
+  private readonly filterMenu = new Dropdown(
+    [["", "All Files"]],
+    (type) => void this.setFilter(type ? this.toggled(type) : []),
+    {
+      load: () => this.typeOptions(),
+      checked: (type) => (type ? this.filter.has(type) : this.filter.size === 0),
+      keepOpen: (type) => type !== "",
+    },
+  );
 
   constructor(
     private readonly el: HTMLElement,
     private readonly cb: TreeCallbacks,
   ) {
+    this.filterMenu.el.className = "tree-filter";
     el.addEventListener("keydown", (e) => this.onKeyDown(e));
     el.addEventListener("contextmenu", (e) => this.onContextMenu(e));
     el.addEventListener("dblclick", (e) => this.onDoubleClick(e));
@@ -47,6 +79,8 @@ export class FileTree {
     this.expanded.clear();
     this.selected = null;
     this.editing = null;
+    this.filter = new Set();
+    this.filterDirs.clear();
     await this.load(root);
     this.render();
   }
@@ -65,8 +99,9 @@ export class FileTree {
   async refresh(): Promise<void> {
     if (!this.root) return;
     const dirs = [...this.children.keys()];
-    await Promise.all(
-      dirs.map(async (dir) => {
+    await Promise.all([
+      this.filter.size ? this.loadFilterDirs() : null,
+      ...dirs.map(async (dir) => {
         try {
           this.children.set(dir, await api.listDir(dir));
         } catch {
@@ -74,8 +109,62 @@ export class FileTree {
           this.expanded.delete(dir);
         }
       }),
-    );
+    ]);
     this.render();
+  }
+
+  /** The file types the tree is filtered by, in order (empty: none). */
+  get fileFilter(): string[] {
+    return [...this.filter].sort();
+  }
+
+  /** Shows only files of `types` and the folders holding them; no types show everything again. */
+  async setFilter(types: string[]): Promise<void> {
+    this.filter = new Set(types);
+    if (types.length) await this.loadFilterDirs();
+    else this.filterDirs.clear();
+    this.render();
+  }
+
+  /** The filter with `type` added, or removed if it was in it. */
+  private toggled(type: string): string[] {
+    const types = new Set(this.filter);
+    if (!types.delete(type)) types.add(type);
+    return [...types];
+  }
+
+  private async workspaceFiles(): Promise<string[]> {
+    try {
+      return await api.listFiles();
+    } catch (e) {
+      this.cb.notify(String(e));
+      return [];
+    }
+  }
+
+  /** The folders (recursively) holding files of the filtered types, from the workspace file list. */
+  private async loadFilterDirs(): Promise<void> {
+    const types = this.filter;
+    const dirs = new Set<string>();
+    for (const file of await this.workspaceFiles()) {
+      if (!types.has(fileType(basename(file)))) continue;
+      for (let d = dirname(file); d !== this.root && isWithin(this.root, d) && !dirs.has(d); d = dirname(d)) {
+        dirs.add(d);
+      }
+    }
+    // A filter changed meanwhile loads its own folders.
+    if (types === this.filter) this.filterDirs = dirs;
+  }
+
+  private async typeOptions(): Promise<DropdownOption[]> {
+    const types = fileTypes(await this.workspaceFiles());
+    return [["", "All Files"], ...types.map(([type, count]): DropdownOption => [type, `.${type}`, String(count)])];
+  }
+
+  /** Whether an entry is shown under the current filter. */
+  private passes(entry: Entry): boolean {
+    if (!this.filter.size) return true;
+    return entry.is_dir ? this.filterDirs.has(entry.path) : this.filter.has(fileType(entry.name));
   }
 
   focus(): void {
@@ -123,8 +212,27 @@ export class FileTree {
     const frag = document.createDocumentFragment();
     const header = document.createElement("div");
     header.className = "tree-header";
-    header.textContent = basename(this.root) || this.root;
-    header.title = this.root;
+    const title = document.createElement("span");
+    title.className = "tree-title";
+    title.textContent = basename(this.root) || this.root;
+    title.title = this.root;
+    const types = this.fileFilter.map((type) => `.${type}`).join(", ");
+    const button = this.filterMenu.el;
+    if (types) button.textContent = types;
+    else button.innerHTML = icons.filter;
+    button.classList.toggle("on", types !== "");
+    button.title = types ? `Showing ${types} files` : "Filter by File Type";
+    header.append(title, button);
+    if (types) {
+      const clear = document.createElement("button");
+      clear.type = "button";
+      clear.className = "tree-filter-clear";
+      clear.title = "Clear Filter";
+      clear.setAttribute("aria-label", "Clear Filter");
+      clear.innerHTML = icons.close;
+      clear.addEventListener("click", () => void this.setFilter([]));
+      header.append(clear);
+    }
     frag.append(header);
 
     this.rows = [];
@@ -132,9 +240,17 @@ export class FileTree {
     list.className = "tree-list";
     list.setAttribute("role", "tree");
     this.renderDir(this.root, 0, list);
+    if (types && !this.rows.length) {
+      const empty = document.createElement("div");
+      empty.className = "tree-empty";
+      empty.textContent = `No ${types} files`;
+      list.append(empty);
+    }
     frag.append(list);
 
+    const filterFocused = document.activeElement === this.filterMenu.el;
     this.el.replaceChildren(frag);
+    if (filterFocused) this.filterMenu.el.focus();
     const input = this.el.querySelector<HTMLInputElement>("input.tree-input");
     if (input) {
       input.focus();
@@ -148,7 +264,9 @@ export class FileTree {
       into.append(this.inputRow(depth, "", this.editing.kind === "new-folder"));
     }
     for (const entry of this.children.get(dir) ?? []) {
-      if (this.editing?.kind === "rename" && this.editing.path === entry.path) {
+      const renaming = this.editing?.kind === "rename" && this.editing.path === entry.path;
+      if (!renaming && !this.passes(entry)) continue;
+      if (renaming) {
         into.append(this.inputRow(depth, entry.name, entry.is_dir));
       } else {
         into.append(this.row(entry, depth));
@@ -360,7 +478,8 @@ export class FileTree {
   // ---- keyboard ----
 
   private onKeyDown(e: KeyboardEvent): void {
-    if (this.editing) return;
+    // Keys on the header's controls (the filter) are theirs.
+    if (this.editing || e.target !== this.el) return;
     const index = this.rows.findIndex((r) => r.entry.path === this.selected);
     const current = index >= 0 ? this.rows[index] : null;
     const select = (i: number) => {
@@ -395,6 +514,10 @@ export class FileTree {
       case "Enter":
         if (current?.entry.is_dir) void this.toggle(current.entry.path);
         else if (current) this.cb.openFile(current.entry.path);
+        break;
+      case "Escape":
+        if (this.filter.size) void this.setFilter([]);
+        else return;
         break;
       case "Backspace":
         if (e.metaKey && current) void this.trash(current.entry);

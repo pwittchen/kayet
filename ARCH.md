@@ -88,13 +88,13 @@ kayet/
 │   ├── changelog.ts        What's New: release notes as Markdown, once after an update
 │   ├── about.ts            About: icon, version, What's New / update check, project links
 │   ├── settings.ts         Settings panel: config controls, each change applied and saved at once
-│   ├── dropdown.ts         dropdown drawn like kayet's controls (palette-like list), used by Settings
+│   ├── dropdown.ts         dropdown drawn like kayet's controls (palette-like list), used by Settings and the tree's file type filter
 │   ├── dialog.ts           in-app dialogs (sheets): unsaved changes, recovery, Trash, updates
 │   ├── updates.ts          update dialogs for update://checked and update://failed
 │   ├── highlight.ts        highlight.js for code blocks in the preview (lazy)
 │   ├── export.ts           HTML / PDF export
 │   ├── images.ts           web images → their downloaded copies (preview and export)
-│   ├── tree.ts             file tree
+│   ├── tree.ts             file tree (with the file type filter, fed by `list_files`)
 │   ├── palette.ts          command palette, file finder, workspace search, tab list, Go to Line /
 │   │                       Symbol (live items from the query; highlight hook for theme previews)
 │   ├── chrome.ts           auto-hiding title bar and left-edge handle
