@@ -316,6 +316,16 @@ keyboard shortcut (`⌘\` for the file tree, `⌘⇧P` for the preview) and hidd
   (`.md, .rs`, cut short with an ellipsis when they don't fit) on a subtle pill, followed by a ×
   that clears the filter. **All Files**, the × or `Esc` in the tree clear it; changing the
   workspace resets it. With nothing left to show, a muted "No .md files" takes the rows' place.
+- File type icons, on by default (`file_icons`; Settings → Workspace → Show file icons): a
+  muted 16px icon (monochrome, like the app's other icons) before each name, in the style of the app's icons — a folder (open while
+  expanded) for folders, and for files one picked by well-known names (`.gitignore`,
+  `Cargo.lock`, `Dockerfile`, …), else by extension: Markdown, text, source code — the language's logo (from
+  [Simple Icons](https://simpleicons.org), CC0), for Rust, TypeScript, JavaScript, Python, Go, Java, Kotlin,
+  Swift, C, C++, C# (.NET), Ruby, PHP, Lua, Zig, Dart, Scala, Elixir, Erlang, Haskell, OCaml, Clojure,
+  R, Julia, Vue, Svelte, F#, Perl, Nim, Elm, Crystal, GDScript, HTML, CSS and Sass; a generic `</>`
+  for the rest (XML, …) — data (JSON), config,
+  image, document, archive, shell script, lock file, git, table, stylesheet, video, audio,
+  database, or a plain page. Turning them off leaves the rows as before.
 - Expand/collapse folders with click or `→` / `←`; open files with click or `Enter`.
 - Double-clicking a file name renames it inline (`Enter` confirms, `Esc` cancels).
 - Active file is highlighted with a subtle background pill.
@@ -576,6 +586,7 @@ sidebar_width = 240
 preview_split = 0.5
 open_in_new_tab = false   # open files (and ⌘N) in a new tab instead of in place of the open one
 presentation_steps = true # reveal presentation slides step by step instead of whole (see 8.2)
+file_icons = true         # file type icons in the file tree (see 6)
 
 [editor]
 font_family = "mono"      # "mono" | "system" | font names, e.g. "Iosevka, Sarasa Mono J"
@@ -608,7 +619,7 @@ check_automatically = true  # look for a new kayet release at launch and once a 
   window; `←` / `→` switch between them and the panel reopens on the last tab used while kayet runs): Appearance (theme, appearance mode, font, font size, line height, blinking cursor),
   Editor (wrap lines, line width, autosave, syntax highlighting, spell check, code editor mode,
   zen mode), Window (file tree, title bar, new tabs, presentation steps), Workspace (folder with
-  `Change…` and `Set to Default` buttons, which leave the file tree as it is; hidden files) and Updates (the running version, e.g. `kayet 0.14.0`, with a
+  `Change…` and `Reset to Default` buttons, which leave the file tree as it is; hidden files, file icons) and Updates (the running version, e.g. `kayet 0.14.0`, with a
   `Check for Updates…` button, and automatic checks). Every change applies and is saved immediately (a
   number once it is valid and within range); controls that don't apply (zen mode and spell check
   in code editor mode, the appearance mode for a single-variant theme) are disabled. `Esc`, the

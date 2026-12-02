@@ -19,6 +19,7 @@ function config(): Config {
       preview_split: 0.5,
       open_in_new_tab: false,
       presentation_steps: true,
+      file_icons: true,
     },
     editor: {
       font_family: "mono",
@@ -113,7 +114,7 @@ describe("Settings", () => {
   });
 
   it("sets the workspace back to the default one", () => {
-    const reset = [...rowNamed("Folder").querySelectorAll("button")].find((b) => b.textContent === "Set to Default")!;
+    const reset = [...rowNamed("Folder").querySelectorAll("button")].find((b) => b.textContent === "Reset to Default")!;
     reset.click();
     expect(resetWorkspace).toHaveBeenCalledOnce();
   });

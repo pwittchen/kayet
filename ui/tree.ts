@@ -4,6 +4,7 @@
 import { api, basename, dirname, Entry, GitFileStatus, GitStatus, isWithin, join } from "./api";
 import { confirmTrash } from "./dialog";
 import { Dropdown, DropdownOption } from "./dropdown";
+import { fileIcons, iconFor } from "./fileicons";
 import { icons } from "./icons";
 
 export interface TreeCallbacks {
@@ -43,6 +44,14 @@ export function fileTypes(files: string[]): [type: string, count: number][] {
 /** Whether two git statuses are the same (so an unchanged one doesn't re-render the tree). */
 function sameStatus(a: GitStatus | null, b: GitStatus | null): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
+}
+
+/** The file type icon of a row (hidden with the file icons setting off, see theme.css). */
+function fileIcon(name: string, isDir: boolean, expanded: boolean): HTMLElement {
+  const icon = document.createElement("span");
+  icon.className = "icon";
+  icon.innerHTML = fileIcons[iconFor(name, isDir, expanded)];
+  return icon;
 }
 
 export class FileTree {
@@ -348,7 +357,7 @@ export class FileTree {
     const name = document.createElement("span");
     name.className = "name";
     name.textContent = entry.name;
-    row.append(chevron, name);
+    row.append(chevron, fileIcon(entry.name, entry.is_dir, this.expanded.has(entry.path)), name);
 
     if (!entry.is_dir) {
       const remove = document.createElement("button");
@@ -382,6 +391,7 @@ export class FileTree {
     row.style.setProperty("--depth", String(depth));
     const chevron = document.createElement("span");
     chevron.className = "chevron";
+    const icon = fileIcon(value, isDir, false);
     const input = document.createElement("input");
     input.className = "tree-input";
     input.value = value;
@@ -394,7 +404,7 @@ export class FileTree {
     input.addEventListener("blur", () => {
       if (this.editing) void this.commitEdit(input.value);
     });
-    row.append(chevron, input);
+    row.append(chevron, icon, input);
     return row;
   }
 

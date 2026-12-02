@@ -68,6 +68,8 @@ pub struct UiConfig {
     pub open_in_new_tab: bool,
     /// Reveal presentation slides step by step instead of showing each one whole.
     pub presentation_steps: bool,
+    /// Show file type icons in the file tree.
+    pub file_icons: bool,
 }
 
 impl Default for UiConfig {
@@ -83,6 +85,7 @@ impl Default for UiConfig {
             preview_split: 0.5,
             open_in_new_tab: false,
             presentation_steps: true,
+            file_icons: true,
         }
     }
 }
@@ -389,6 +392,12 @@ mod tests {
         );
         let cfg = parse("[ui]\npresentation_steps = false\n").unwrap();
         assert!(!cfg.ui.presentation_steps);
+    }
+
+    #[test]
+    fn file_icons_are_on_unless_turned_off() {
+        assert!(parse("[ui]\nzen_mode = true\n").unwrap().ui.file_icons);
+        assert!(!parse("[ui]\nfile_icons = false\n").unwrap().ui.file_icons);
     }
 
     #[test]

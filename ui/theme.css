@@ -512,6 +512,29 @@ button:focus-visible {
   text-overflow: ellipsis;
 }
 
+.tree-row .icon {
+  flex: 0 0 16px;
+  display: grid;
+  place-items: center;
+  margin-right: 2px;
+  color: var(--text-muted);
+}
+
+.tree-row .icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Language logos are filled shapes: a bit smaller to match the line icons' weight. */
+.tree-row .icon svg.lang {
+  width: 13px;
+  height: 13px;
+}
+
+#tree.no-icons .tree-row .icon {
+  display: none;
+}
+
 .tree-row.git-added .name {
   color: var(--git-added);
 }

@@ -14,7 +14,7 @@ export interface SettingsCallbacks {
   change: (edit: (cfg: Config) => void) => void;
   /** "Change…" next to the workspace folder was clicked. */
   changeWorkspace: () => void;
-  /** "Set to Default" next to the workspace folder was clicked: go back to ~/.kayet/workspace. */
+  /** "Reset to Default" next to the workspace folder was clicked: go back to ~/.kayet/workspace. */
   resetWorkspace: () => void;
   /** "Check for Updates…" was clicked: run an update check (its result comes as a dialog). */
   checkUpdates: () => void;
@@ -210,6 +210,7 @@ export class Settings {
           (c) => c.workspace.show_hidden_files,
           (c, on) => (c.workspace.show_hidden_files = on),
         ),
+        this.toggle("Show file icons", (c) => c.ui.file_icons, (c, on) => (c.ui.file_icons = on)),
       ),
       section(
         "Updates",
@@ -392,7 +393,7 @@ export class Settings {
     const reset = document.createElement("button");
     reset.type = "button";
     reset.className = "settings-link";
-    reset.textContent = "Set to Default";
+    reset.textContent = "Reset to Default";
     reset.title = "~/.kayet/workspace";
     reset.addEventListener("click", () => this.cb.resetWorkspace());
     const box = document.createElement("div");

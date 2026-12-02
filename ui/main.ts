@@ -661,6 +661,7 @@ function updateLayout(): void {
   els.sidebar.hidden = !ui.sidebar_visible;
   els.sidebarDivider.hidden = !ui.sidebar_visible;
   els.btnSidebar.classList.toggle("on", ui.sidebar_visible);
+  els.tree.classList.toggle("no-icons", !ui.file_icons);
   els.btnCloseFile.hidden = !doc.path && tabs.length < 2;
 
   const md = isMarkdown(doc.path);

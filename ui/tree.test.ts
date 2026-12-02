@@ -353,3 +353,11 @@ describe("git status colors", () => {
     expect(status("/ws/src")).toBe("git-ignored");
   });
 });
+
+describe("file icons", () => {
+  it("puts a file type icon before each name", () => {
+    const row = el.querySelector('.tree-row[data-path="/ws/a.md"]')!;
+    expect([...row.children].map((c) => c.className)).toEqual(["chevron", "icon", "name", "remove"]);
+    expect(el.querySelector('.tree-row[data-path="/ws/docs"] .icon svg')).not.toBeNull();
+  });
+});

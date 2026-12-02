@@ -97,6 +97,7 @@ kayet/
 │   ├── images.ts           web images → their downloaded copies (preview and export)
 │   ├── tree.ts             file tree (with the file type filter, fed by `list_files`, and
 │   │                       git status colors, fed by `git_status`)
+│   ├── fileicons.ts        file type icons for the tree (by file name / extension)
 │   ├── palette.ts          command palette, file finder, workspace search, tab list, Go to Line /
 │   │                       Symbol (live items from the query; highlight hook for theme previews)
 │   ├── chrome.ts           auto-hiding title bar and left-edge handle

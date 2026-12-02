@@ -17,6 +17,7 @@ export interface Config {
     preview_split: number;
     open_in_new_tab: boolean;
     presentation_steps: boolean;
+    file_icons: boolean;
   };
   editor: {
     /** "mono", "system", or font family names separated by commas. */
