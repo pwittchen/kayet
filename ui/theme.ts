@@ -20,6 +20,9 @@ export const THEME_TOKENS = [
   "hl-number",
   "hl-title",
   "hl-comment",
+  "git-added",
+  "git-modified",
+  "git-conflict",
 ] as const;
 
 /** Theme colors are hex: #rgb, #rrggbb or #rrggbbaa. */

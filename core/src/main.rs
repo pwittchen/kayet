@@ -9,6 +9,7 @@ mod default_app;
 mod editorconfig;
 mod export;
 mod fs_ops;
+mod git;
 mod image_cache;
 mod markdown;
 mod menu;
@@ -133,6 +134,7 @@ fn invoke_handler() -> impl Fn(tauri::ipc::Invoke) -> bool + Send + Sync + 'stat
         commands::restart_app,
         commands::list_dir,
         commands::list_files,
+        commands::git_status,
         commands::search_workspace,
         commands::read_file,
         commands::write_file,

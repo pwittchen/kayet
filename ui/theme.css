@@ -30,6 +30,11 @@
   --hl-title: #3b5bb5;
   --hl-comment: var(--text-muted);
 
+  /* Git status of file tree entries. */
+  --git-added: #1a8a3a;
+  --git-modified: #1f6fd1;
+  --git-conflict: #d1242f;
+
   --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, monospace;
   --editor-font-size: 15px;
@@ -56,6 +61,9 @@
   --hl-string: #9ccc8c;
   --hl-number: #e3a26f;
   --hl-title: #8fb2f5;
+  --git-added: #5fd97a;
+  --git-modified: #5ea8ff;
+  --git-conflict: #ff5a5f;
 
   color-scheme: dark;
 }
@@ -502,6 +510,23 @@ button:focus-visible {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.tree-row.git-added .name {
+  color: var(--git-added);
+}
+
+.tree-row.git-modified .name,
+.tree-row.git-deleted .name {
+  color: var(--git-modified);
+}
+
+.tree-row.git-conflict .name {
+  color: var(--git-conflict);
+}
+
+.tree-row.git-ignored .name {
+  color: var(--text-muted);
 }
 
 .tree-row .remove {

@@ -24,7 +24,7 @@ no unnecessary icons, labels or decorations.
 ### Non-Goals (v1)
 - Plugins / extensions.
 - Language servers, autocompletion, linting.
-- Git integration.
+- Git integration beyond the file tree's status colors (see 6): no staging, commits, diffs or branches.
 - Multiple windows (one window; several documents are open in tabs, see 4.2).
 - Rich-text / WYSIWYG editing.
 - Cloud sync.
@@ -320,6 +320,15 @@ keyboard shortcut (`⌘\` for the file tree, `⌘⇧P` for the preview) and hidd
 - Double-clicking a file name renames it inline (`Enter` confirms, `Esc` cancels).
 - Active file is highlighted with a subtle background pill.
 - Context menu (right-click): New File, New Folder, Rename, Reveal in Finder, Move to Trash.
+- Git status colors, in the manner of Zed: when the workspace is inside a git repository (a
+  `.git` up from it), file and folder names are colored by their `git status` — added or
+  untracked green, modified (staged or not, renamed included) blue, conflicted red; ignored
+  entries muted. A folder takes the most significant status below it (conflict, then modified —
+  a deleted file counts as modified — then added); an untracked or ignored folder colors its
+  whole contents. Outside a repository, or without a usable `git` (the `/usr/bin/git` stub is
+  used only when the Command Line Tools are installed, so it never asks to install them),
+  the tree looks as before. The status is read with `git --no-optional-locks status` (never
+  writing the index) after the tree is shown and on every refresh.
 - Live updates via `notify` when files change on disk.
 - Resizable width (drag the 1px divider), min 180px, max 400px, default 240px; persisted.
 - Background: slightly translucent (macOS vibrancy / sidebar material where available).
@@ -499,7 +508,8 @@ keyboard shortcut (`⌘\` for the file tree, `⌘⇧P` for the preview) and hidd
 bg = "#282828"
 text = "#ebdbb2"
 # bg-sidebar, text-muted, border, accent, selection, caret,
-# hl-keyword, hl-string, hl-number, hl-title, hl-comment
+# hl-keyword, hl-string, hl-number, hl-title, hl-comment,
+# git-added, git-modified, git-conflict (file tree git status, see 6)
 
 [light]  # optional
 bg = "#fbf1c7"
@@ -677,6 +687,7 @@ kayet/
 | `set_workspace(path)`          | Change workspace, restart watcher             |
 | `list_dir(path) -> Vec<Entry>` | List directory entries (lazy tree loading)    |
 | `list_files() -> Vec<String>`  | Every workspace file, for the file finder     |
+| `git_status() -> Option<GitStatus>` | Git status of workspace files (tree colors); `None` outside a repository |
 | `search_workspace(query) -> Vec<Match>` | Lines containing the query, for workspace search |
 | `editor_config(path) -> EditorConfig` | The `.editorconfig` rules for a file (indentation, save rules) |
 | `read_file(path) -> bytes`     | Read file contents (UTF-8, as raw bytes)      |

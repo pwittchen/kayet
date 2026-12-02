@@ -1,7 +1,7 @@
 // File tree: lazy directory loading, keyboard navigation, inline create/rename (incl. double-click), context menu,
-// filtering by file type.
+// filtering by file type, git status colors.
 
-import { api, basename, dirname, Entry, isWithin, join } from "./api";
+import { api, basename, dirname, Entry, GitFileStatus, GitStatus, isWithin, join } from "./api";
 import { confirmTrash } from "./dialog";
 import { Dropdown, DropdownOption } from "./dropdown";
 import { icons } from "./icons";
@@ -40,6 +40,11 @@ export function fileTypes(files: string[]): [type: string, count: number][] {
   return [...counts].sort(([a], [b]) => a.localeCompare(b));
 }
 
+/** Whether two git statuses are the same (so an unchanged one doesn't re-render the tree). */
+function sameStatus(a: GitStatus | null, b: GitStatus | null): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
 export class FileTree {
   private root = "";
   private readonly children = new Map<string, Entry[]>();
@@ -52,6 +57,10 @@ export class FileTree {
   /** The file types shown (none: all files), and the folders holding files of those types. */
   private filter = new Set<string>();
   private filterDirs = new Set<string>();
+  /** Git status of the workspace (null: not in a repository); loads after the tree renders. */
+  private git: GitStatus | null = null;
+  private gitLoading = false;
+  private gitPending = false;
   /** Picking a type toggles it (the list stays open); All Files (`""`) clears the filter. */
   private readonly filterMenu = new Dropdown(
     [["", "All Files"]],
@@ -81,8 +90,10 @@ export class FileTree {
     this.editing = null;
     this.filter = new Set();
     this.filterDirs.clear();
+    this.git = null;
     await this.load(root);
     this.render();
+    void this.loadGit();
   }
 
   setActive(path: string | null): void {
@@ -111,6 +122,44 @@ export class FileTree {
       }),
     ]);
     this.render();
+    void this.loadGit();
+  }
+
+  /** Reloads the git status and re-renders; a request made while one runs is run after it. */
+  private async loadGit(): Promise<void> {
+    if (this.gitLoading) {
+      this.gitPending = true;
+      return;
+    }
+    this.gitLoading = true;
+    const root = this.root;
+    try {
+      const git = await api.gitStatus().catch(() => null);
+      if (root === this.root && !sameStatus(git, this.git)) {
+        this.git = git;
+        this.render();
+      }
+    } finally {
+      this.gitLoading = false;
+      if (this.gitPending) {
+        this.gitPending = false;
+        void this.loadGit();
+      }
+    }
+  }
+
+  /** The git status of an entry: its own, or that of an untracked / ignored folder holding it. */
+  private gitStatus(path: string): GitFileStatus | undefined {
+    const git = this.git;
+    if (!git) return undefined;
+    const own = git.paths[path];
+    if (own) return own;
+    for (let d = dirname(path); isWithin(this.root, d); d = dirname(d)) {
+      const tree = git.trees[d];
+      if (tree) return tree;
+      if (d === this.root) break;
+    }
+    return undefined;
   }
 
   /** The file types the tree is filtered by, in order (empty: none). */
@@ -290,6 +339,8 @@ export class FileTree {
     }
     if (entry.path === this.active) row.classList.add("active");
     if (entry.path === this.selected) row.classList.add("selected");
+    const status = this.gitStatus(entry.path);
+    if (status) row.classList.add(`git-${status}`);
 
     const chevron = document.createElement("span");
     chevron.className = "chevron";

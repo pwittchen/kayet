@@ -22,6 +22,7 @@ vi.mock("./api", async (importOriginal) => ({
       walk("/ws");
       return files;
     }),
+    gitStatus: vi.fn(() => Promise.resolve(null)),
     trash: vi.fn(() => Promise.resolve()),
     showContextMenu: vi.fn(() => Promise.resolve()),
   },
@@ -323,5 +324,32 @@ describe("file type filter", () => {
     await tree.setRoot("/ws");
     expect(tree.fileFilter).toEqual([]);
     expect(visibleRows()).toHaveLength(4);
+  });
+});
+
+describe("git status colors", () => {
+  const status = (path: string) =>
+    [...(el.querySelector(`.tree-row[data-path="${path}"]`)?.classList ?? [])].find((c) => c.startsWith("git-"));
+
+  it("leaves rows uncolored outside a repository", async () => {
+    expect(api.gitStatus).toHaveBeenCalled();
+    expect(el.querySelector('[class*="git-"]')).toBeNull();
+  });
+
+  it("colors changed files, the folders holding them and untracked / ignored folders' contents", async () => {
+    vi.mocked(api.gitStatus).mockResolvedValue({
+      paths: { "/ws/a.md": "modified", "/ws/docs": "added", "/ws/src": "ignored" },
+      trees: { "/ws/docs": "added", "/ws/src": "ignored" },
+    });
+    await tree.refresh();
+    await flush();
+    tree.setActive("/ws/docs/notes/n.md");
+    await flush();
+    expect(status("/ws/a.md")).toBe("git-modified");
+    expect(status("/ws/b.md")).toBeUndefined();
+    expect(status("/ws/docs")).toBe("git-added");
+    expect(status("/ws/docs/guide.md")).toBe("git-added");
+    expect(status("/ws/docs/notes/n.md")).toBe("git-added");
+    expect(status("/ws/src")).toBe("git-ignored");
   });
 });

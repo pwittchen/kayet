@@ -422,6 +422,15 @@ pub async fn list_files(state: State<'_, AppState>) -> CmdResult<Vec<String>> {
     ))
 }
 
+/// Git status of the workspace files, for coloring the file tree; `None` outside a repository.
+#[tauri::command]
+pub async fn git_status(state: State<'_, AppState>) -> CmdResult<Option<crate::git::GitStatus>> {
+    let root = lock(&state.workspace).clone();
+    tauri::async_runtime::spawn_blocking(move || crate::git::status(&root))
+        .await
+        .map_err(err)
+}
+
 /// Lines containing `query` across the workspace, for workspace-wide search.
 #[tauri::command]
 pub async fn search_workspace(state: State<'_, AppState>, query: String) -> CmdResult<Vec<Match>> {

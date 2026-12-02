@@ -49,6 +49,15 @@ export interface ChangelogEntry {
   published_at: string;
 }
 
+export type GitFileStatus = "added" | "modified" | "deleted" | "conflict" | "ignored";
+
+/** Git status by absolute path: changed files and the folders holding them (`paths`), and
+ *  folders whose whole contents share a status, i.e. untracked or ignored folders (`trees`). */
+export interface GitStatus {
+  paths: Record<string, GitFileStatus>;
+  trees: Record<string, GitFileStatus>;
+}
+
 export interface Entry {
   name: string;
   path: string;
@@ -139,6 +148,8 @@ export const api = {
   restartApp: () => invoke<void>("restart_app"),
   listDir: (path: string) => invoke<Entry[]>("list_dir", { path }),
   listFiles: () => invoke<string[]>("list_files"),
+  /** Git status of the workspace files (`null`: the workspace isn't in a git repository). */
+  gitStatus: () => invoke<GitStatus | null>("git_status"),
   searchWorkspace: (query: string) => invoke<SearchMatch[]>("search_workspace", { query }),
   /** File text travels as raw UTF-8 bytes: encoding and parsing large files as JSON strings takes long. */
   readFile: async (path: string) => utf8.decode(await invoke<ArrayBuffer>("read_file", { path })),

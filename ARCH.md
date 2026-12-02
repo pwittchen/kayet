@@ -52,6 +52,7 @@ kayet/
 │   │   ├── commands.rs     every #[tauri::command] + AppState (access control, open queue)
 │   │   ├── config.rs       ~/.kayet/config.toml load / save (TOML, serde defaults)
 │   │   ├── workspace.rs    workspace resolution, list_dir, list_files, fs watcher
+│   │   ├── git.rs          `git status` of the workspace (file tree colors)
 │   │   ├── fs_ops.rs       read, atomic write, create, rename, trash, save image
 │   │   ├── search.rs       workspace-wide literal text search
 │   │   ├── editorconfig.rs .editorconfig lookup (folder and above, globs) for a file
@@ -94,7 +95,8 @@ kayet/
 │   ├── highlight.ts        highlight.js for code blocks in the preview (lazy)
 │   ├── export.ts           HTML / PDF export
 │   ├── images.ts           web images → their downloaded copies (preview and export)
-│   ├── tree.ts             file tree (with the file type filter, fed by `list_files`)
+│   ├── tree.ts             file tree (with the file type filter, fed by `list_files`, and
+│   │                       git status colors, fed by `git_status`)
 │   ├── palette.ts          command palette, file finder, workspace search, tab list, Go to Line /
 │   │                       Symbol (live items from the query; highlight hook for theme previews)
 │   ├── chrome.ts           auto-hiding title bar and left-edge handle
@@ -165,6 +167,7 @@ There are exactly two channels:
   api.listThemes ──────────── invoke("list_themes") ───────▶  themes::list
   api.systemAppearance ────── invoke("system_appearance") ─▶  chrome::system_appearance
   api.searchWorkspace ─────── invoke("search_workspace") ──▶  search::search
+  api.gitStatus ───────────── invoke("git_status") ────────▶  git::status (runs `git`)
   api.editorConfig ────────── invoke("editor_config") ─────▶  authorize → editorconfig::for_file
   api.getChangelog ────────── invoke("get_changelog") ─────▶  update::releases (via curl)
   api.markChangelogSeen ───── invoke("mark_changelog_seen")▶  AppState session marker
@@ -288,6 +291,7 @@ Arrows point from a module to the modules it uses; lower layers never call upwar
                   │                                 │           │       chrome.rs
                   │                                 │           │       default_app.rs
                   │                                 │           │       editorconfig.rs
+                  │                                 │           │       git.rs
                   ▼                                 │           │
   storage      workspace.rs                         │           │
                   │                                 │           │
@@ -304,6 +308,14 @@ Arrows point from a module to the modules it uses; lower layers never call upwar
 events (100ms) into one `fs://changed { paths }` event. The frontend refreshes the tree and, if
 the open document is among the paths, compares it with the disk and shows the
 "File changed on disk" banner when both sides changed.
+
+Each tree refresh also reloads the git status (`git_status`): `git.rs` finds the repository by
+walking up to a `.git`, runs `git --no-optional-locks status --porcelain -z --ignored` limited
+to the workspace on a blocking thread, and returns statuses by absolute path, folders holding
+changes included (`paths`), plus untracked / ignored folders whose contents share their status
+(`trees`). The tree renders first and re-renders when the status arrives (only if it changed);
+requests made while one runs are coalesced into one more. As `--no-optional-locks` never
+rewrites `.git/index`, reading the status doesn't wake the watcher again.
 
 ## Frontend
 
