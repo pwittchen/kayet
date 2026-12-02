@@ -410,7 +410,7 @@ button:focus-visible {
 }
 
 .tree-title {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -432,7 +432,32 @@ button:focus-visible {
 }
 
 .tree-filter {
+  margin-left: auto;
   opacity: 0;
+}
+
+/* The workspace is a git repository: a branch icon and the branch, after the workspace name. */
+.tree-git {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.tree-git svg {
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+}
+
+.tree-git span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Several types are listed (".md, .rs") and cut short when they don't fit. */

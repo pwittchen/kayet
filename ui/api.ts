@@ -57,6 +57,8 @@ export type GitFileStatus = "added" | "modified" | "deleted" | "conflict" | "ign
 export interface GitStatus {
   paths: Record<string, GitFileStatus>;
   trees: Record<string, GitFileStatus>;
+  /** The checked-out branch (`null`: detached HEAD). */
+  branch: string | null;
 }
 
 export interface Entry {

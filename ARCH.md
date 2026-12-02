@@ -314,7 +314,7 @@ Each tree refresh also reloads the git status (`git_status`): `git.rs` finds the
 walking up to a `.git`, runs `git --no-optional-locks status --porcelain -z --ignored` limited
 to the workspace on a blocking thread, and returns statuses by absolute path, folders holding
 changes included (`paths`), plus untracked / ignored folders whose contents share their status
-(`trees`). The tree renders first and re-renders when the status arrives (only if it changed);
+(`trees`) and the checked-out branch (from `--branch`, shown in the tree header). The tree renders first and re-renders when the status arrives (only if it changed);
 requests made while one runs are coalesced into one more. As `--no-optional-locks` never
 rewrites `.git/index`, reading the status doesn't wake the watcher again.
 

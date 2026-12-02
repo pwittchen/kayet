@@ -50,6 +50,8 @@ pub struct GitStatus {
     pub paths: BTreeMap<String, Status>,
     /// Folders whose whole contents share a status (untracked or ignored folders).
     pub trees: BTreeMap<String, Status>,
+    /// The checked-out branch (`None`: detached HEAD).
+    pub branch: Option<String>,
 }
 
 /// The working tree root of the repository holding `dir`: the nearest folder with a `.git`.
@@ -95,6 +97,7 @@ pub fn status(workspace: &Path) -> Option<GitStatus> {
             "--no-optional-locks",
             "status",
             "--porcelain",
+            "--branch",
             "-z",
             "--ignored",
         ])
@@ -124,12 +127,33 @@ fn classify(x: u8, y: u8) -> Status {
     }
 }
 
+/// The branch named by the `## ` header of `git status --porcelain --branch`
+/// (`main...origin/main [ahead 1]`, `No commits yet on main`, `HEAD (no branch)`).
+fn branch_name(header: &str) -> Option<String> {
+    if header.starts_with("HEAD (no branch)") {
+        return None;
+    }
+    let header = header
+        .strip_prefix("No commits yet on ")
+        .or_else(|| header.strip_prefix("Initial commit on "))
+        .unwrap_or(header);
+    let end = header
+        .find("...")
+        .or_else(|| header.find(' '))
+        .unwrap_or(header.len());
+    Some(header[..end].to_string())
+}
+
 /// Parses `git status --porcelain -z` output (paths relative to `root`) into statuses of
 /// absolute paths; folders up to `workspace` take the most significant status below them.
 fn parse(out: &[u8], root: &Path, workspace: &Path) -> GitStatus {
     let mut result = GitStatus::default();
     let mut records = out.split(|&b| b == 0);
     while let Some(record) = records.next() {
+        if let Some(header) = record.strip_prefix(b"## ") {
+            result.branch = branch_name(&String::from_utf8_lossy(header));
+            continue;
+        }
         let [x, y, b' ', path @ ..] = record else {
             continue;
         };
@@ -219,6 +243,17 @@ mod tests {
     }
 
     #[test]
+    fn reads_the_branch() {
+        let s = parsed("## main...origin/main [ahead 1]\0 M a.md\0");
+        assert_eq!(s.branch.as_deref(), Some("main"));
+        assert_eq!(get(&s.paths, "/r/a.md"), Some(&Status::Modified));
+        assert_eq!(s.paths.len(), 1);
+        assert_eq!(branch_name("feature/x"), Some("feature/x".into()));
+        assert_eq!(branch_name("No commits yet on main"), Some("main".into()));
+        assert_eq!(branch_name("HEAD (no branch)"), None);
+    }
+
+    #[test]
     fn skips_the_original_path_of_renames() {
         let s = parsed("R  new.md\0old.md\0 M other.md\0");
         assert_eq!(get(&s.paths, "/r/new.md"), Some(&Status::Modified));
@@ -266,5 +301,6 @@ mod tests {
         };
         assert_eq!(at("new.md"), Some(Status::Added));
         assert_eq!(at("x.log"), Some(Status::Ignored));
+        assert!(s.branch.is_some());
     }
 }

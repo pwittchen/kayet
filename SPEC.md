@@ -337,7 +337,9 @@ keyboard shortcut (`⌘\` for the file tree, `⌘⇧P` for the preview) and hidd
   a deleted file counts as modified — then added); an untracked or ignored folder colors its
   whole contents. Outside a repository, or without a usable `git` (the `/usr/bin/git` stub is
   used only when the Command Line Tools are installed, so it never asks to install them),
-  the tree looks as before. The status is read with `git --no-optional-locks status` (never
+  the tree looks as before. Inside a repository the header shows a subtle note after the
+  workspace name: a small branch icon and the checked-out branch (`detached` for a detached
+  HEAD), muted, cut short with an ellipsis, with the full branch as a tooltip. The status is read with `git --no-optional-locks status` (never
   writing the index) after the tree is shown and on every refresh.
 - Live updates via `notify` when files change on disk.
 - Resizable width (drag the 1px divider), min 180px, max 400px, default 240px; persisted.

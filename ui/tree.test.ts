@@ -331,15 +331,30 @@ describe("git status colors", () => {
   const status = (path: string) =>
     [...(el.querySelector(`.tree-row[data-path="${path}"]`)?.classList ?? [])].find((c) => c.startsWith("git-"));
 
-  it("leaves rows uncolored outside a repository", async () => {
+  it("leaves rows uncolored and the header plain outside a repository", async () => {
     expect(api.gitStatus).toHaveBeenCalled();
     expect(el.querySelector('[class*="git-"]')).toBeNull();
+    expect(el.querySelector(".tree-git")).toBeNull();
+  });
+
+  it("shows the branch in the header inside a repository", async () => {
+    vi.mocked(api.gitStatus).mockResolvedValue({ paths: {}, trees: {}, branch: "main" });
+    await tree.refresh();
+    await flush();
+    const badge = el.querySelector<HTMLElement>(".tree-header .tree-git")!;
+    expect(badge.textContent).toBe("main");
+    expect(badge.title).toBe("Git repository · branch main");
+    vi.mocked(api.gitStatus).mockResolvedValue({ paths: {}, trees: {}, branch: null });
+    await tree.refresh();
+    await flush();
+    expect(el.querySelector(".tree-git")!.textContent).toBe("detached");
   });
 
   it("colors changed files, the folders holding them and untracked / ignored folders' contents", async () => {
     vi.mocked(api.gitStatus).mockResolvedValue({
       paths: { "/ws/a.md": "modified", "/ws/docs": "added", "/ws/src": "ignored" },
       trees: { "/ws/docs": "added", "/ws/src": "ignored" },
+      branch: "main",
     });
     await tree.refresh();
     await flush();

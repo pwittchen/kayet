@@ -157,6 +157,20 @@ export class FileTree {
     }
   }
 
+  /** Header note that the workspace is in a git repository: a branch icon and the branch. */
+  private gitBadge(git: GitStatus): HTMLElement {
+    const badge = document.createElement("span");
+    badge.className = "tree-git";
+    const branch = git.branch ?? "detached";
+    badge.title = git.branch ? `Git repository · branch ${git.branch}` : "Git repository · detached HEAD";
+    badge.setAttribute("aria-label", badge.title);
+    const name = document.createElement("span");
+    name.textContent = branch;
+    badge.innerHTML = fileIcons.git;
+    badge.append(name);
+    return badge;
+  }
+
   /** The git status of an entry: its own, or that of an untracked / ignored folder holding it. */
   private gitStatus(path: string): GitFileStatus | undefined {
     const git = this.git;
@@ -280,7 +294,9 @@ export class FileTree {
     else button.innerHTML = icons.filter;
     button.classList.toggle("on", types !== "");
     button.title = types ? `Showing ${types} files` : "Filter by File Type";
-    header.append(title, button);
+    header.append(title);
+    if (this.git) header.append(this.gitBadge(this.git));
+    header.append(button);
     if (types) {
       const clear = document.createElement("button");
       clear.type = "button";
