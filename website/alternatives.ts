@@ -691,6 +691,13 @@ ${footerAlternatives("          ")}
           <li><a href="/privacy.html">Privacy policy</a></li>
           <li><a href="https://github.com/pwittchen/kayet/blob/master/LICENSE">License</a></li>
         </ul>
+        <p class="footer-title">More apps</p>
+        <ul>
+          <li><a href="https://horin.app/" target="_blank" rel="noopener">horin — calendar</a></li>
+          <li><a href="https://getnodio.app/" target="_blank" rel="noopener">nodio — notes</a></li>
+          <li><a href="https://noxterminal.app/" target="_blank" rel="noopener">nox — terminal</a></li>
+          <li><a href="https://zoramail.app/" target="_blank" rel="noopener">zora — email</a></li>
+        </ul>
         <p class="footer-title">For AI Agents</p>
         <ul>
           <li><a href="/llms.txt">llms.txt</a></li>
