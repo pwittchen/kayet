@@ -582,7 +582,7 @@ function page(a: Alt): string {
       <span>kayet</span>
     </a>
     <nav class="nav-links">
-      <a href="https://github.com/pwittchen/kayet" aria-label="GitHub">${GITHUB}<span>GitHub</span></a>
+      <a href="https://github.com/pwittchen/kayet" aria-label="GitHub">${GITHUB}</a>
       <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
         <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
         <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
