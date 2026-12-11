@@ -97,6 +97,11 @@ check_automatically = true   # look for a new release at launch and once a day
 
 macOS on Apple Silicon (M-series) or Intel, each with its own download.
 
-## Support and consulting
+## Contact & Support
 
-kayet is built by Piotr Wittchen (https://wittchen.io), available for contracts, project development and consulting. Contact: piotr@wittchen.io
+Piotr Wittchen, software engineer and creator of kayet. Questions, feedback or bug reports: piotr@wittchen.io. I am available for contracts, project development and consulting.
+
+- Email: [piotr@wittchen.io](mailto:piotr@wittchen.io)
+- Website: [wittchen.io](https://wittchen.io)
+- GitHub: [github.com/pwittchen](https://github.com/pwittchen)
+- Source code: [github.com/pwittchen/kayet](https://github.com/pwittchen/kayet)

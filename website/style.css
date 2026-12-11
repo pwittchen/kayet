@@ -627,15 +627,15 @@ kbd {
   font-size: clamp(36px, 5.5vw, 56px);
   line-height: 1.08;
 }
-.contact-intro { margin: 16px auto 56px; max-width: 40em; text-align: center; color: var(--text-muted); font-size: 19px; }
+.contact-intro { margin: 16px auto 36px; max-width: 40em; text-align: center; color: var(--text-muted); font-size: 19px; }
 
 .contact {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 20px;
   max-width: 760px;
   margin: 0 auto;
-  padding: 40px;
+  padding: 24px 28px;
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--card);
@@ -643,18 +643,20 @@ kbd {
 }
 .contact-avatar {
   flex: none;
-  width: 120px;
-  height: 120px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--border);
 }
-.contact-name { font-size: 22px; letter-spacing: -0.02em; }
-.contact-role { margin: 4px 0 16px; font-size: 13px; color: var(--accent); }
-.contact-note { margin: 0 0 24px; font-size: 16px; color: var(--text-muted); }
-.contact-body { min-width: 0; }
-.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; font-size: 13px; color: var(--text-muted); }
+.contact-body { flex: 1; min-width: 0; }
+.contact-name { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+.contact-role { margin: 2px 0 0; font-size: 13px; color: var(--accent); }
+.contact-links { margin: 6px 0 0; font-size: 13px; color: var(--text-muted); }
+.contact-links .dot { margin: 0 6px; }
+.contact-links a { white-space: nowrap; }
+.contact-button { flex: none; font-size: 15px; }
+.contact-button svg { width: 16px; height: 16px; }
 
 /* ---- legal pages ---- */
 .legal { max-width: 720px; margin: 0 auto; padding-top: 96px; padding-bottom: 120px; }
@@ -800,14 +802,11 @@ kbd {
 }
 
 @media (max-width: 800px) {
-  .contact { padding: 32px 24px; }
   .config-code { font-size: 12px; }
   .window-body { min-height: 0; font-size: 13px; }
   .window-controls { display: none; }
 }
 
 @media (max-width: 600px) {
-  .contact { flex-direction: column; gap: 20px; text-align: center; }
-  .contact-actions { flex-direction: column; }
-  .contact-links { justify-content: center; }
+  .contact { flex-direction: column; text-align: center; }
 }
