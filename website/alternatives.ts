@@ -594,7 +594,7 @@ function page(a: Alt): string {
   <main id="top">
     <section class="hero alt-hero">
       <img class="hero-icon reveal" src="../icon.png" alt="kayet app icon" width="96" height="96">
-      <p class="alt-eyebrow reveal">${a.name} alternative</p>
+      <p class="eyebrow reveal">${a.name} alternative</p>
       <h1 class="reveal">The free, open-source ${a.name} alternative for Mac.</h1>
       <p class="hero-sub reveal">${esc(a.lead)}</p>
       <div class="hero-cta reveal">
@@ -605,6 +605,7 @@ function page(a: Alt): string {
     </section>
 
     <section class="alt-section">
+      <p class="eyebrow reveal">Comparison</p>
       <h2 class="reveal">kayet vs ${a.name} at a glance</h2>
       <div class="alt-table-wrap reveal">
         <table class="alt-table">
@@ -617,6 +618,7 @@ ${rows.map(([f, k, t]) => `            <tr><th scope="row">${f}</th><td>${esc(k)
     </section>
 
     <section class="alt-section">
+      <p class="eyebrow reveal">Familiar</p>
       <h2 class="reveal">What will feel familiar</h2>
       <div class="grid">
 ${a.familiar.map(([h, p]) => `        <article class="card reveal"><h3>${h}</h3><p>${esc(p)}</p></article>`).join("\n")}
@@ -624,6 +626,7 @@ ${a.familiar.map(([h, p]) => `        <article class="card reveal"><h3>${h}</h3>
     </section>
 
     <section class="alt-section">
+      <p class="eyebrow reveal">Differences</p>
       <h2 class="reveal">Where kayet is different</h2>
       <div class="config-notes alt-notes reveal">
 ${a.different.map(([h, p]) => `        <p><strong>${h}</strong>${esc(p)}</p>`).join("\n")}
@@ -631,6 +634,7 @@ ${a.different.map(([h, p]) => `        <p><strong>${h}</strong>${esc(p)}</p>`).j
     </section>
 
     <section class="alt-section">
+      <p class="eyebrow reveal">Trade-offs</p>
       <h2 class="reveal">When ${a.name} is the better choice</h2>
       <p class="alt-lead reveal">kayet does less on purpose. Stay with ${a.name} if:</p>
       <ul class="alt-list reveal">
@@ -639,6 +643,7 @@ ${a.better.map((b) => `        <li>${esc(b)}</li>`).join("\n")}
     </section>
 
     <section class="alt-section">
+      <p class="eyebrow reveal">FAQ</p>
       <h2 class="reveal">Questions</h2>
       <div class="alt-faq">
 ${a.faq.map(([q, ans]) => `        <div class="reveal"><h3>${q}</h3><p>${esc(ans)}</p></div>`).join("\n")}
@@ -647,6 +652,7 @@ ${a.faq.map(([q, ans]) => `        <div class="reveal"><h3>${q}</h3><p>${esc(ans
 
     <section class="download">
       <img class="reveal" src="../icon.png" alt="" width="72" height="72">
+      <p class="eyebrow reveal">Install</p>
       <h2 class="reveal">Start writing.</h2>
       <p class="reveal">Free and open source. For Macs with Apple Silicon or Intel.</p>
       <div class="reveal">
@@ -657,6 +663,7 @@ ${a.faq.map(([q, ans]) => `        <div class="reveal"><h3>${q}</h3><p>${esc(ans
     </section>
 
     <section class="alt-section alt-more">
+      <p class="eyebrow reveal">More</p>
       <h2 class="reveal">Other comparisons</h2>
       <p class="alt-others reveal">${others.map((o) => `<a href="/alternatives/${o.slug}.html">${o.name}</a>`).join(" ")}</p>
       <p class="alt-disclaimer">${a.name} is a trademark of its respective owner. kayet is an independent project, not affiliated with or endorsed by the makers of ${a.name}. The comparison reflects publicly available information as of October 2026 and may change.</p>

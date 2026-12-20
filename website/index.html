@@ -46,7 +46,7 @@
       <a href="#features" aria-label="Features"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.75c.45 3.1 1.4 4.05 4.5 4.5-3.1.45-4.05 1.4-4.5 4.5-.45-3.1-1.4-4.05-4.5-4.5 3.1-.45 4.05-1.4 4.5-4.5z"/><path d="M12.25 10.25v4M10.25 12.25h4"/></svg><span>Features</span></a>
       <a href="#shortcuts" aria-label="Shortcuts"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6V4.25A1.75 1.75 0 1 0 4.25 6H6zm0 0h4M6 6v4m4-4V4.25A1.75 1.75 0 1 1 11.75 6H10zm0 0v4m0 0h1.75A1.75 1.75 0 1 1 10 11.75V10zm0 0H6m0 0v1.75A1.75 1.75 0 1 1 4.25 10H6z"/></svg><span>Shortcuts</span></a>
       <a href="#config" aria-label="Config"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></svg><span>Config</span></a>
-      <a href="#download" aria-label="Install"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.75v8.5M4.75 7 8 10.25 11.25 7M2.25 11.5v1.25a1.5 1.5 0 0 0 1.5 1.5h8.5a1.5 1.5 0 0 0 1.5-1.5V11.5"/></svg><span>Install</span></a>
+      <a class="nav-cta" href="#download" aria-label="Install"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.75v8.5M4.75 7 8 10.25 11.25 7M2.25 11.5v1.25a1.5 1.5 0 0 0 1.5 1.5h8.5a1.5 1.5 0 0 0 1.5-1.5V11.5"/></svg><span>Install</span></a>
       <a href="#contact" aria-label="Contact"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.25 4.25 8 8.75l5.75-4.5"/></svg><span>Contact</span></a>
       <a href="https://github.com/pwittchen/kayet" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
       <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
@@ -60,6 +60,7 @@
   <main id="top">
     <section class="hero">
       <img class="hero-icon reveal" src="icon.png" alt="kayet app icon" width="128" height="128">
+      <a class="announce reveal" href="https://github.com/pwittchen/kayet/releases"><span class="announce-tag">Changelog</span>See what's new <span class="arrow" aria-hidden="true">→</span></a>
       <h1 class="reveal">kayet</h1>
       <p class="hero-lead reveal">Just you and your text.</p>
       <p class="hero-sub reveal">A quiet, distraction-free text editor for macOS.<br>Built with Rust. Instant to start. Tiny on disk.</p>
@@ -109,6 +110,7 @@
     </section>
 
     <section id="features" class="features">
+      <p class="eyebrow reveal">Features</p>
       <h2 class="reveal">Less, on purpose.</h2>
       <div class="grid">
         <article class="card reveal">
@@ -163,6 +165,7 @@
     </section>
 
     <section id="palette" class="palette">
+      <p class="eyebrow reveal">Command palette</p>
       <h2 class="reveal">Every command, one keystroke away.</h2>
       <p class="palette-lead reveal">Press <kbd>⌘</kbd><kbd>K</kbd> or click the ⌘ icon in the title bar. Type a few letters, hit Enter.</p>
       <div class="palette-box reveal" aria-hidden="true">
@@ -181,6 +184,7 @@
     </section>
 
     <section id="present" class="present">
+      <p class="eyebrow reveal">Presentation</p>
       <h2 class="reveal">Slides, straight from Markdown.</h2>
       <p class="present-lead reveal">Separate sections with a <code>---</code> line and click the presentation icon in the title bar. One slide at a time, full window.</p>
       <div class="window slide-window reveal" aria-hidden="true">
@@ -214,6 +218,7 @@
     </section>
 
     <section id="shortcuts" class="shortcuts">
+      <p class="eyebrow reveal">Shortcuts</p>
       <h2 class="reveal">Hands on the keyboard.</h2>
       <dl class="keys reveal">
         <div><dt>Command palette</dt><dd><kbd>⌘</kbd><kbd>K</kbd></dd></div>
@@ -233,6 +238,7 @@
     </section>
 
     <section id="config" class="config">
+      <p class="eyebrow reveal">Config</p>
       <h2 class="reveal">Tuned in plain text.</h2>
       <p class="config-lead reveal">Every setting lives in one TOML file. Change it in the Settings window (<kbd>⌘</kbd><kbd>,</kbd>) or edit the file directly — the effect is the same, with no hidden state.</p>
       <div class="window config-window reveal">
@@ -282,6 +288,7 @@ y = <span class="t-num">0</span></code></pre>
     <section id="download" class="download">
       <img class="reveal" src="icon.png" alt="" width="72" height="72">
       <p class="download-version reveal"><a class="version-pill" href="https://github.com/pwittchen/kayet/releases/tag/v0.17.1">v0.17.1</a></p>
+      <p class="eyebrow reveal">Install</p>
       <h2 class="reveal">Start writing.</h2>
       <p class="reveal">Free and open source. For Macs with Apple Silicon or Intel.</p>
       <div class="reveal">
@@ -297,6 +304,7 @@ y = <span class="t-num">0</span></code></pre>
     </section>
 
     <section id="contact" class="contact-section">
+      <p class="eyebrow reveal">Contact</p>
       <h2 class="reveal">Contact &amp; Support</h2>
       <p class="contact-intro reveal">Questions, feedback or a bug report? Email me and I'll get back to you.<br>I am available for contracts, project development and consulting.</p>
       <div class="contact reveal">
