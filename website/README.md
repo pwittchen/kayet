@@ -11,8 +11,7 @@ bun run preview   # build, then serve dist/ (PORT env var, default 3000)
 Look: Linear/shadcn style, set in `style.css`, on the app's own colours (mirrors `ui/theme.css`;
 `--highlight` and `--line` are only neutral overlays for inset edges and hairlines): a soft light and a
 faint grid behind the hero, a "See what's new" pill linking to the GitHub releases, solid text colours
-(no gradient text), and cards lit under the cursor (`script.js`). Every home page section starts with a
-small label (`.eyebrow`); the generated alternative pages use the same labels (`alternatives.ts`).
+(no gradient text), and cards lit under the cursor (`script.js`).
 
 `llms.txt` (an [llmstxt.org](https://llmstxt.org) index) and `llms-full.txt` (features, shortcuts
 and config in plain text) are copied into `dist/` as is. Keep them in sync with `index.html`.
