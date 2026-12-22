@@ -560,7 +560,6 @@ function page(a: Alt): string {
   <link rel="apple-touch-icon" href="../icon.png">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
-    document.documentElement.classList.add("js");
     try {
       const t = localStorage.getItem("kayet-theme");
       if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
@@ -593,19 +592,19 @@ function page(a: Alt): string {
 
   <main id="top">
     <section class="hero alt-hero">
-      <img class="hero-icon reveal" src="../icon.png" alt="kayet app icon" width="96" height="96">
-      <h1 class="reveal">The free, open-source ${a.name} alternative for Mac.</h1>
-      <p class="hero-sub reveal">${esc(a.lead)}</p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-primary" href="${DMG}" data-fast-goal="download" data-fast-goal-location="${a.slug}-hero">${APPLE}Download kayet</a>
-        <a class="btn btn-link" href="/">See all features <span aria-hidden="true">›</span></a>
+      <img class="hero-icon" src="../icon.png" alt="kayet app icon" width="96" height="96">
+      <h1>The free, open-source ${a.name} alternative for Mac.</h1>
+      <p class="hero-lead">${esc(a.lead)}</p>
+      <div class="cta">
+        <a class="btn-primary" href="${DMG}" data-fast-goal="download" data-fast-goal-location="${a.slug}-hero">${APPLE}Download kayet</a>
+        ${installCommand(`${a.slug}-hero`)}
       </div>
-      ${installCommand(`${a.slug}-hero`, " reveal")}
+      <p class="note"><a href="/">See all features</a></p>
     </section>
 
     <section class="alt-section">
-      <h2 class="reveal">kayet vs ${a.name} at a glance</h2>
-      <div class="alt-table-wrap reveal">
+      <h2>kayet vs ${a.name} at a glance</h2>
+      <div class="alt-table-wrap">
         <table class="alt-table">
           <thead><tr><th scope="col"></th><th scope="col">kayet</th><th scope="col">${a.name}</th></tr></thead>
           <tbody>
@@ -616,48 +615,46 @@ ${rows.map(([f, k, t]) => `            <tr><th scope="row">${f}</th><td>${esc(k)
     </section>
 
     <section class="alt-section">
-      <h2 class="reveal">What will feel familiar</h2>
+      <h2>What will feel familiar</h2>
       <div class="grid">
-${a.familiar.map(([h, p]) => `        <article class="card reveal"><h3>${h}</h3><p>${esc(p)}</p></article>`).join("\n")}
+${a.familiar.map(([h, p]) => `        <div><h3>${h}</h3><p>${esc(p)}</p></div>`).join("\n")}
       </div>
     </section>
 
     <section class="alt-section">
-      <h2 class="reveal">Where kayet is different</h2>
-      <div class="config-notes alt-notes reveal">
-${a.different.map(([h, p]) => `        <p><strong>${h}</strong>${esc(p)}</p>`).join("\n")}
+      <h2>Where kayet is different</h2>
+      <div class="grid">
+${a.different.map(([h, p]) => `        <div><h3>${h}</h3><p>${esc(p)}</p></div>`).join("\n")}
       </div>
     </section>
 
     <section class="alt-section">
-      <h2 class="reveal">When ${a.name} is the better choice</h2>
-      <p class="alt-lead reveal">kayet does less on purpose. Stay with ${a.name} if:</p>
-      <ul class="alt-list reveal">
+      <h2>When ${a.name} is the better choice</h2>
+      <p class="alt-lead">kayet does less on purpose. Stay with ${a.name} if:</p>
+      <ul class="alt-list">
 ${a.better.map((b) => `        <li>${esc(b)}</li>`).join("\n")}
       </ul>
     </section>
 
     <section class="alt-section">
-      <h2 class="reveal">Questions</h2>
+      <h2>Questions</h2>
       <div class="alt-faq">
-${a.faq.map(([q, ans]) => `        <div class="reveal"><h3>${q}</h3><p>${esc(ans)}</p></div>`).join("\n")}
+${a.faq.map(([q, ans]) => `        <div><h3>${q}</h3><p>${esc(ans)}</p></div>`).join("\n")}
       </div>
     </section>
 
     <section class="download">
-      <img class="reveal" src="../icon.png" alt="" width="72" height="72">
-      <h2 class="reveal">Start writing.</h2>
-      <p class="reveal">Free and open source. For Macs with Apple Silicon or Intel.</p>
-      <div class="reveal">
-        <a class="btn btn-primary" href="${DMG}" data-fast-goal="download" data-fast-goal-location="${a.slug}-footer">${APPLE}Download for Mac</a>
+      <h2>Just you and your text.</h2>
+      <div class="cta">
+        <a class="btn-primary" href="${DMG}" data-fast-goal="download" data-fast-goal-location="${a.slug}-footer">${APPLE}Download for Mac</a>
         ${installCommand(`${a.slug}-footer`)}
-        <p class="note">Signed and notarized. On an Intel Mac? <a href="${DMG_INTEL}" data-fast-goal="download_intel" data-fast-goal-location="${a.slug}-footer-intel">Download for Intel</a>. <a href="https://github.com/pwittchen/kayet/releases">Release notes &amp; previous versions</a>.</p>
       </div>
+      <p class="note">On an Intel Mac? <a href="${DMG_INTEL}" data-fast-goal="download_intel" data-fast-goal-location="${a.slug}-footer-intel">Download for Intel</a> · <a href="https://github.com/pwittchen/kayet/releases">release notes</a></p>
     </section>
 
     <section class="alt-section alt-more">
-      <h2 class="reveal">Other comparisons</h2>
-      <p class="alt-others reveal">${others.map((o) => `<a href="/alternatives/${o.slug}.html">${o.name}</a>`).join(" ")}</p>
+      <h2>Other comparisons</h2>
+      <p class="alt-others">${others.map((o) => `<a href="/alternatives/${o.slug}.html">${o.name}</a>`).join(" ")}</p>
       <p class="alt-disclaimer">${a.name} is a trademark of its respective owner. kayet is an independent project, not affiliated with or endorsed by the makers of ${a.name}. The comparison reflects publicly available information as of October 2026 and may change.</p>
     </section>
   </main>

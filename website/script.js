@@ -42,27 +42,6 @@ document.querySelectorAll(".install-cmd").forEach((button) => {
   });
 });
 
-// Scroll reveal, staggered within each section.
-document.querySelectorAll("section").forEach((section) => {
-  section.querySelectorAll(".reveal").forEach((el, i) => {
-    el.style.setProperty("--delay", `${Math.min(i, 6) * 70}ms`);
-  });
-});
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        entry.target.addEventListener("transitionend", () => entry.target.classList.add("done"), { once: true });
-        observer.unobserve(entry.target);
-      }
-    }
-  },
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-);
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
 // Promo video: plays in a modal. The YouTube embed (privacy-enhanced mode) is created on open
 // and removed on close, so nothing loads from YouTube until asked and playback stops on close.
 const modal = document.querySelector(".video-modal");
@@ -94,12 +73,3 @@ if (modal) {
   });
   modal.addEventListener("close", () => frame.replaceChildren());
 }
-
-// Cards light up under the cursor (style.css, .card::before): one listener for the whole page.
-document.addEventListener("pointermove", (e) => {
-  const card = e.target instanceof Element && e.target.closest(".card");
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  card.style.setProperty("--my", `${e.clientY - r.top}px`);
-});

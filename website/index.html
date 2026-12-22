@@ -21,7 +21,6 @@
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
-    document.documentElement.classList.add("js");
     try {
       const t = localStorage.getItem("kayet-theme");
       if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
@@ -43,11 +42,8 @@
       <span>kayet</span>
     </a>
     <nav class="nav-links">
-      <a href="#features" aria-label="Features"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.75c.45 3.1 1.4 4.05 4.5 4.5-3.1.45-4.05 1.4-4.5 4.5-.45-3.1-1.4-4.05-4.5-4.5 3.1-.45 4.05-1.4 4.5-4.5z"/><path d="M12.25 10.25v4M10.25 12.25h4"/></svg><span>Features</span></a>
-      <a href="#shortcuts" aria-label="Shortcuts"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6V4.25A1.75 1.75 0 1 0 4.25 6H6zm0 0h4M6 6v4m4-4V4.25A1.75 1.75 0 1 1 11.75 6H10zm0 0v4m0 0h1.75A1.75 1.75 0 1 1 10 11.75V10zm0 0H6m0 0v1.75A1.75 1.75 0 1 1 4.25 10H6z"/></svg><span>Shortcuts</span></a>
-      <a href="#config" aria-label="Config"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></svg><span>Config</span></a>
-      <a class="nav-cta" href="#download" aria-label="Install"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.75v8.5M4.75 7 8 10.25 11.25 7M2.25 11.5v1.25a1.5 1.5 0 0 0 1.5 1.5h8.5a1.5 1.5 0 0 0 1.5-1.5V11.5"/></svg><span>Install</span></a>
-      <a href="#contact" aria-label="Contact"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.25 4.25 8 8.75l5.75-4.5"/></svg><span>Contact</span></a>
+      <a href="#features">Features</a>
+      <a href="#download">Install</a>
       <a href="https://github.com/pwittchen/kayet" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
       <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
         <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
@@ -59,23 +55,21 @@
 
   <main id="top">
     <section class="hero">
-      <img class="hero-icon reveal" src="icon.png" alt="kayet app icon" width="128" height="128">
-      <a class="announce reveal" href="https://github.com/pwittchen/kayet/releases"><span class="announce-tag">Changelog</span>See what's new <span class="arrow" aria-hidden="true">→</span></a>
-      <h1 class="reveal">kayet</h1>
-      <p class="hero-lead reveal">Just you and your text.</p>
-      <p class="hero-sub reveal">A quiet, distraction-free text editor for macOS.<br>Built with Rust. Instant to start. Tiny on disk.</p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-primary" href="https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-aarch64.dmg" data-fast-goal="download" data-fast-goal-location="hero"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a>
-        <a class="btn btn-video" href="https://www.youtube.com/watch?v=udWWccRlS2U" data-video="udWWccRlS2U" data-fast-goal="watch_video" data-fast-goal-location="hero"><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25"/><path d="M6.5 5.4v5.2L10.7 8z"/></svg>Watch the video</a>
-      </div>
-      <p class="note reveal">For Apple Silicon. On an Intel Mac? <a href="https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-x86_64.dmg" data-fast-goal="download_intel" data-fast-goal-location="hero-intel">Download for Intel</a>.</p>
-      <a class="ph-badge reveal" href="https://www.producthunt.com/products/kayet?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-kayet" target="_blank" rel="noopener noreferrer">
+      <img class="hero-icon" src="icon.png" alt="kayet app icon" width="80" height="80">
+      <h1>kayet</h1>
+      <a class="ph-badge" href="https://www.producthunt.com/products/kayet?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-kayet" target="_blank" rel="noopener noreferrer">
         <img class="ph-light" alt="kayet - the minimalistic text editor for macOS | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1303008&amp;theme=light&amp;t=1793729126256">
         <img class="ph-dark" alt="kayet - the minimalistic text editor for macOS | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1303008&amp;theme=dark&amp;t=1793729126256">
       </a>
+      <p class="hero-lead">A quiet, distraction-free text editor for macOS.</p>
+      <div class="cta">
+        <a class="btn-primary" href="https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-aarch64.dmg" data-fast-goal="download" data-fast-goal-location="hero"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a>
+        <button class="install-cmd" type="button" data-fast-goal="copy_brew_command" data-fast-goal-location="hero" aria-label="Copy the Homebrew install command"><code>brew install --cask pwittchen/tap/kayet</code><svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 4.5"/></svg></button>
+      </div>
+      <p class="note">Free &amp; open source · on an Intel Mac? <a href="https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-x86_64.dmg" data-fast-goal="download_intel" data-fast-goal-location="hero-intel">download for Intel</a> · <a href="https://www.youtube.com/watch?v=udWWccRlS2U" data-video="udWWccRlS2U" data-fast-goal="watch_video" data-fast-goal-location="hero">watch the video</a></p>
     </section>
 
-    <section class="showcase reveal" aria-label="kayet window preview">
+    <section class="showcase" aria-label="kayet window preview">
       <div class="window">
         <div class="window-bar">
           <span class="lights"><i></i><i></i><i></i></span>
@@ -106,208 +100,60 @@
           <p class="doc-p">Everything else waits quietly until you reach for it.</p>
         </div>
       </div>
-      <p class="caption">Chrome appears only when you reach for it — then fades away.</p>
+      <p class="caption">The controls appear when you reach for them, then fade away.</p>
     </section>
 
     <section id="features" class="features">
-      <h2 class="reveal">Less, on purpose.</h2>
+      <h2>Less, on purpose.</h2>
       <div class="grid">
-        <article class="card reveal">
+        <div>
           <h3>Hidden chrome</h3>
           <p>The title bar, traffic lights and controls stay out of sight until your cursor reaches the top of the window.</p>
-        </article>
-        <article class="card reveal">
+        </div>
+        <div>
           <h3>Zen mode</h3>
           <p>Keep the current line centered and dim everything but the paragraph you are writing.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Live Markdown preview</h3>
-          <p>A split pane that renders CommonMark and GitHub tables, task lists and strikethrough as you type.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Workspace tree</h3>
-          <p>Browse a folder of notes in an optional file tree. Hidden by default, one shortcut away.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Tabs, only when needed</h3>
-          <p>Open a second document and a tab strip quietly takes the place of the title. Each tab keeps its own history, selection and scroll, and they come back on launch.</p>
-        </article>
-        <article class="card reveal">
+        </div>
+        <div>
+          <h3>Markdown, rendered</h3>
+          <p>A live preview beside your text. Export it to HTML or PDF, or present it as slides.</p>
+        </div>
+        <div>
           <h3>Find anything</h3>
-          <p>Jump to any file with <kbd>⌘</kbd><kbd>P</kbd>, search the whole workspace with <kbd>⌘</kbd><kbd>⇧</kbd><kbd>F</kbd>, or find and replace in a slim bar at the bottom of the editor.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Export to HTML &amp; PDF</h3>
-          <p>Turn a Markdown document into a self-contained web page or a paginated PDF with the same typography as the preview. Images included.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Markdown that keeps up</h3>
-          <p>Lists continue on Enter, <kbd>⌘</kbd><kbd>B</kbd> and <kbd>⌘</kbd><kbd>I</kbd> toggle emphasis, a pasted URL over text becomes a link and pasted images are saved next to the file.</p>
-        </article>
-        <article class="card reveal">
+          <p>Every command is in the palette, <kbd>⌘K</kbd>. Jump to any file with <kbd>⌘P</kbd> or search the whole workspace.</p>
+        </div>
+        <div>
           <h3>Never lose a word</h3>
-          <p>Unsaved changes in every tab are backed up as you type. If kayet ever quits unexpectedly, it offers to restore them on the next launch.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Spell check</h3>
-          <p>Optional native spelling underlines for prose — Markdown and plain text, never code. No autocorrect rewriting your words.</p>
-        </article>
-        <article class="card reveal">
-          <h3>Light &amp; dark</h3>
-          <p>Follows your system appearance. Seventeen color themes built in — Nord, gruvbox, Catppuccin, GitHub, Ayu, high-contrast Modus and more — or add your own.</p>
-        </article>
-        <article class="card reveal">
+          <p>Unsaved changes in every tab are backed up as you type and restored if kayet quits unexpectedly.</p>
+        </div>
+        <div>
           <h3>Native &amp; fast</h3>
-          <p>Rust and Tauri under the hood. Starts instantly and stays small — native on Apple Silicon and Intel.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="palette" class="palette">
-      <h2 class="reveal">Every command, one keystroke away.</h2>
-      <p class="palette-lead reveal">Press <kbd>⌘</kbd><kbd>K</kbd> or click the ⌘ icon in the title bar. Type a few letters, hit Enter.</p>
-      <div class="palette-box reveal" aria-hidden="true">
-        <div class="palette-input">pre<span class="caret"></span></div>
-        <ul>
-          <li class="selected"><span>Show Preview</span><kbd>⌘⇧P</kbd></li>
-          <li><span>Keep Title Bar Visible</span><kbd>⌘.</kbd></li>
-          <li><span>Open Workspace…</span><kbd>⌘⇧O</kbd></li>
-        </ul>
-      </div>
-      <div class="config-notes reveal">
-        <p><strong>Fuzzy search.</strong> Matches substrings and letters in order, so a couple of keystrokes find any command.</p>
-        <p><strong>Learn as you go.</strong> Every command shows its shortcut, so the palette doubles as a cheat sheet.</p>
-        <p><strong>Only what applies.</strong> Context commands like preview, syntax highlighting or Close File appear only when they make sense.</p>
-      </div>
-    </section>
-
-    <section id="present" class="present">
-      <h2 class="reveal">Slides, straight from Markdown.</h2>
-      <p class="present-lead reveal">Separate sections with a <code>---</code> line and click the presentation icon in the title bar. One slide at a time, full window.</p>
-      <div class="window slide-window reveal" aria-hidden="true">
-        <div class="slide-deck">
-          <div class="slide">
-            <p class="slide-h1">Writing, quietly</p>
-            <p class="slide-sub">A talk in a single Markdown file</p>
-          </div>
-          <div class="slide">
-            <p class="slide-h2">Why plain text</p>
-            <ul>
-              <li>Opens anywhere, forever</li>
-              <li>Diffs, greps and syncs</li>
-              <li>No layout to fiddle with</li>
-            </ul>
-          </div>
-          <div class="slide">
-            <p class="slide-h2">Thank you</p>
-            <p class="slide-sub">Questions?</p>
-          </div>
+          <p>Rust and Tauri under the hood. Seventeen themes, light and dark, and one plain-text config file.</p>
         </div>
-        <span class="slide-nav slide-prev"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></span>
-        <span class="slide-nav slide-next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
-        <span class="slide-counter"><span>1 / 3</span><span>2 / 3</span><span>3 / 3</span></span>
       </div>
-      <div class="config-notes reveal">
-        <p><strong>Just Markdown.</strong> Headings, lists, code, tables and images render like the preview. A <code>---</code> inside a code block stays code.</p>
-        <p><strong>Unsaved is fine.</strong> Present the document as it is right now — edited, untitled or not saved yet.</p>
-        <p><strong>Out of the way.</strong> Click the arrows or press <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Esc</kbd> or the exit icon to get back to writing.</p>
-      </div>
-    </section>
-
-    <section id="shortcuts" class="shortcuts">
-      <h2 class="reveal">Hands on the keyboard.</h2>
-      <dl class="keys reveal">
-        <div><dt>Command palette</dt><dd><kbd>⌘</kbd><kbd>K</kbd></dd></div>
-        <div><dt>New tab</dt><dd><kbd>⌘</kbd><kbd>T</kbd></dd></div>
-        <div><dt>Next / previous tab</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>]</kbd><span class="or">/</span><kbd>[</kbd></dd></div>
-        <div><dt>Go to file</dt><dd><kbd>⌘</kbd><kbd>P</kbd></dd></div>
-        <div><dt>Find / replace</dt><dd><kbd>⌘</kbd><kbd>F</kbd><span class="or">/</span><kbd>⌘</kbd><kbd>R</kbd></dd></div>
-        <div><dt>Find in workspace</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>F</kbd></dd></div>
-        <div><dt>Toggle zen mode</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>J</kbd></dd></div>
-        <div><dt>Toggle file tree</dt><dd><kbd>⌘</kbd><kbd>\</kbd></dd></div>
-        <div><dt>Toggle preview</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>P</kbd></dd></div>
-        <div><dt>Switch appearance</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd></dd></div>
-        <div><dt>Open workspace</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>O</kbd></dd></div>
-        <div><dt>Show chrome</dt><dd><kbd>⌘</kbd><kbd>.</kbd></dd></div>
-        <div><dt>Close file</dt><dd><kbd>⌘</kbd><kbd>W</kbd></dd></div>
-      </dl>
-    </section>
-
-    <section id="config" class="config">
-      <h2 class="reveal">Tuned in plain text.</h2>
-      <p class="config-lead reveal">Every setting lives in one TOML file. Change it in the Settings window (<kbd>⌘</kbd><kbd>,</kbd>) or edit the file directly — the effect is the same, with no hidden state.</p>
-      <div class="window config-window reveal">
-        <div class="config-bar">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <span class="window-title">~/.kayet/config.toml</span>
-        </div>
-        <pre class="config-code"><code><span class="t-sec">[workspace]</span>
-path = <span class="t-str">"~/.kayet/workspace"</span>  <span class="t-com"># folder shown in the file tree</span>
-show_hidden_files = <span class="t-num">false</span>    <span class="t-com"># list dotfiles in the tree</span>
-
-<span class="t-sec">[ui]</span>
-theme = <span class="t-str">"kayet"</span>              <span class="t-com"># "kayet", a built-in theme or ~/.kayet/themes/</span>
-mode = <span class="t-str">"system"</span>              <span class="t-com"># "system" | "light" | "dark"</span>
-sidebar_visible = <span class="t-num">false</span>      <span class="t-com"># file tree shown on launch</span>
-titlebar_pinned = <span class="t-num">false</span>      <span class="t-com"># keep the title bar visible</span>
-zen_mode = <span class="t-num">false</span>             <span class="t-com"># centered cursor, dimmed paragraphs</span>
-sidebar_width = <span class="t-num">240</span>          <span class="t-com"># 180–400 px</span>
-preview_split = <span class="t-num">0.5</span>          <span class="t-com"># editor share of the split, 0.2–0.8</span>
-open_in_new_tab = <span class="t-num">false</span>      <span class="t-com"># open files in a new tab</span>
-presentation_steps = <span class="t-num">true</span>    <span class="t-com"># reveal slides step by step</span>
-
-<span class="t-sec">[editor]</span>
-font_family = <span class="t-str">"mono"</span>         <span class="t-com"># "mono" | "system" | font names</span>
-font_size = <span class="t-num">15</span>               <span class="t-com"># px</span>
-line_height = <span class="t-num">1.6</span>
-soft_wrap = <span class="t-num">true</span>
-max_line_width = <span class="t-num">72</span>          <span class="t-com"># readable column, in characters</span>
-autosave = <span class="t-num">false</span>             <span class="t-com"># save after 1s of inactivity</span>
-syntax_highlighting = <span class="t-num">true</span>   <span class="t-com"># code and data/config files</span>
-cursor = <span class="t-str">"blink"</span>             <span class="t-com"># "blink" | "steady"</span>
-spell_check = <span class="t-num">false</span>          <span class="t-com"># prose files</span>
-
-<span class="t-sec">[window]</span>
-width = <span class="t-num">1000</span>
-height = <span class="t-num">700</span>
-x = <span class="t-num">0</span>                        <span class="t-com"># 0, 0 = centered</span>
-y = <span class="t-num">0</span></code></pre>
-      </div>
-      <div class="config-notes reveal">
-        <p><strong>Created on first launch.</strong> Missing keys are filled in with their defaults and written back, so the file always lists every option.</p>
-        <p><strong>Remembers your layout.</strong> Theme, file tree, zen mode, split sizes, window position, open tabs and recent files are saved as you use the app.</p>
-        <p><strong>Edit it in kayet.</strong> Open it with <kbd>⌘</kbd><kbd>,</kbd> or the sliders icon — changes apply as soon as you save. A file that fails to parse is left untouched and defaults are used.</p>
-      </div>
+      <p class="note"><a href="https://github.com/pwittchen/kayet/blob/master/SPEC.md#12-keyboard-shortcuts-summary">All shortcuts</a> · <a href="https://github.com/pwittchen/kayet/blob/master/SPEC.md#10-configuration">configuration</a></p>
     </section>
 
     <section id="download" class="download">
-      <img class="reveal" src="icon.png" alt="" width="72" height="72">
-      <p class="download-version reveal"><a class="version-pill" href="https://github.com/pwittchen/kayet/releases/tag/v0.17.1">v0.17.1</a></p>
-      <h2 class="reveal">Start writing.</h2>
-      <p class="reveal">Free and open source. For Macs with Apple Silicon or Intel.</p>
-      <div class="reveal">
-        <a class="btn btn-primary" href="https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-aarch64.dmg" data-fast-goal="download" data-fast-goal-location="footer"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a>
-        <button class="install-cmd" type="button" aria-label="Copy the Homebrew install command" data-fast-goal="copy_brew_command" data-fast-goal-location="footer"><code>brew install --cask pwittchen/tap/kayet</code><svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 4.5"/></svg></button>
-        <p class="note">Signed and notarized. On an Intel Mac? <a href="https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-x86_64.dmg" data-fast-goal="download_intel" data-fast-goal-location="footer-intel">Download for Intel</a>.<br><a href="https://github.com/pwittchen/kayet/releases">Release notes &amp; previous versions</a> · <a href="https://github.com/pwittchen/kayet">Source code</a></p>
+      <h2>Just you and your text.</h2>
+      <div class="cta">
+        <a class="btn-primary" href="https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-aarch64.dmg" data-fast-goal="download" data-fast-goal-location="footer"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a>
+        <button class="install-cmd" type="button" data-fast-goal="copy_brew_command" data-fast-goal-location="footer" aria-label="Copy the Homebrew install command"><code>brew install --cask pwittchen/tap/kayet</code><svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 4.5"/></svg></button>
       </div>
-      <a class="ph-badge reveal" href="https://www.producthunt.com/products/kayet?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-kayet" target="_blank" rel="noopener noreferrer">
-        <img class="ph-light" alt="kayet - the minimalistic text editor for macOS | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1303008&amp;theme=light&amp;t=1793729126256">
-        <img class="ph-dark" alt="kayet - the minimalistic text editor for macOS | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1303008&amp;theme=dark&amp;t=1793729126256">
-      </a>
-
+      <p class="note"><a class="version-pill" href="https://github.com/pwittchen/kayet/releases/tag/v0.17.1">v0.17.1</a> · <a href="https://github.com/pwittchen/kayet/releases">release notes</a> · <a href="https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-x86_64.dmg" data-fast-goal="download_intel" data-fast-goal-location="footer-intel">Download for Intel</a></p>
     </section>
 
     <section id="contact" class="contact-section">
-      <h2 class="reveal">Contact &amp; Support</h2>
-      <p class="contact-intro reveal">Questions, feedback or a bug report? Email me and I'll get back to you.<br>I am available for contracts, project development and consulting.</p>
-      <div class="contact reveal">
+      <h2>Contact &amp; Support</h2>
+      <p class="lead">Questions, feedback or a bug report? Email me and I'll get back to you. <br>I am available for contracts, project development and consulting.</p>
+      <div class="contact">
         <img class="contact-avatar" src="avatar.png" alt="Piotr Wittchen" width="64" height="64" loading="lazy">
         <div class="contact-body">
           <h3 class="contact-name">Piotr Wittchen</h3>
           <p class="contact-role">software engineer · creator of kayet</p>
           <p class="contact-links"><a href="https://wittchen.io" target="_blank" rel="noopener">wittchen.io</a><span class="dot" aria-hidden="true">·</span><a href="https://github.com/pwittchen" target="_blank" rel="noopener">github.com/pwittchen</a><span class="dot" aria-hidden="true">·</span><a href="https://github.com/pwittchen/kayet" target="_blank" rel="noopener">Source code</a></p>
         </div>
-        <a class="btn btn-primary contact-button" href="mailto:piotr@wittchen.io"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.25 4.25 8 8.75l5.75-4.5"/></svg>piotr@wittchen.io</a>
+        <a class="btn-primary contact-button" href="mailto:piotr@wittchen.io"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.25 4.25 8 8.75l5.75-4.5"/></svg>piotr@wittchen.io</a>
       </div>
     </section>
   </main>

@@ -8,10 +8,10 @@ bun run build     # production build into dist/
 bun run preview   # build, then serve dist/ (PORT env var, default 3000)
 ```
 
-Look: Linear/shadcn style, set in `style.css`, on the app's own colours (mirrors `ui/theme.css`;
-`--highlight` and `--line` are only neutral overlays for inset edges and hairlines): a soft light and a
-faint grid behind the hero, a "See what's new" pill linking to the GitHub releases, solid text colours
-(no gradient text), and cards lit under the cursor (`script.js`).
+Look: minimal, on the app's own colours (mirrors `ui/theme.css`; `--line` is only a neutral overlay for
+hairlines), like the nox site: plain type, one filled button, no feature cards, glows or scroll
+effects. The window preview is the only animation. The landing page stays short and links to SPEC.md
+for the shortcuts and the configuration.
 
 `llms.txt` (an [llmstxt.org](https://llmstxt.org) index) and `llms-full.txt` (features, shortcuts
 and config in plain text) are copied into `dist/` as is. Keep them in sync with `index.html`.

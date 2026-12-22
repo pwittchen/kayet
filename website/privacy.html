@@ -20,7 +20,6 @@
   <link rel="apple-touch-icon" href="icon.png">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
-    document.documentElement.classList.add("js");
     try {
       const t = localStorage.getItem("kayet-theme");
       if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
@@ -52,10 +51,10 @@
 
   <main id="top">
     <section class="legal">
-      <h1 class="reveal">Privacy Policy</h1>
-      <p class="legal-date reveal">Last updated October 4, 2026</p>
+      <h1>Privacy Policy</h1>
+      <p class="legal-date">Last updated October 4, 2026</p>
 
-      <div class="legal-body reveal">
+      <div class="legal-body">
         <p class="legal-lead">kayet is a text editor. What you write stays on your Mac. The app has no accounts, no telemetry, no analytics and no crash reporting, and nothing you type is ever sent anywhere.</p>
 
         <p>This policy covers the kayet app for macOS and this website, <a href="https://getkayet.app">getkayet.app</a>. Both are made by Piotr Wittchen, who is responsible for the data described below.</p>
