@@ -259,6 +259,9 @@ button.install-cmd code {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
+  /* A soft shadow lifts the window off the light page; none in dark. */
+  box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 5%), transparent),
+    0 16px 48px light-dark(rgb(0 0 0 / 12%), transparent);
   background: var(--window-bg);
   transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
 }
