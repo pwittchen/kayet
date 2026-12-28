@@ -34,17 +34,17 @@ describe("About", () => {
     expect(body.querySelector(".about-name")?.textContent).toBe("kayet");
     expect(body.querySelector(".about-version")?.textContent).toBe("version 0.10.1");
     const hrefs = [...body.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    expect(hrefs).toContain("https://getkayet.app");
+    expect(hrefs).toContain("https://wittchen.io/p/kayet/");
     expect(hrefs).toContain("https://github.com/pwittchen/kayet/graphs/contributors");
   });
 
   it("opens links in the browser", () => {
     view.show("0.10.1");
-    const link = body.querySelector(`a[href="https://getkayet.app"]`)!;
+    const link = body.querySelector(`a[href="https://wittchen.io/p/kayet/"]`)!;
     const click = new MouseEvent("click", { bubbles: true, cancelable: true });
     link.dispatchEvent(click);
     expect(click.defaultPrevented).toBe(true);
-    expect(invoke).toHaveBeenCalledWith("open_external", { url: "https://getkayet.app/" });
+    expect(invoke).toHaveBeenCalledWith("open_external", { url: "https://wittchen.io/p/kayet/" });
   });
 
   it("shows What's New and checks for updates without leaving the app", () => {

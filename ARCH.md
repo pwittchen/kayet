@@ -107,7 +107,7 @@ kayet/
 │   ├── startup.ts          shows the window once init has painted its first screen
 │   └── theme.css, markdown-body.css
 ├── scripts/                dev.mjs (Vite launcher), bench.mjs (SPEC §13 checks)
-├── website/                getkayet.app
+├── website/                wittchen.io/p/kayet
 └── .github/workflows/      rust.yml (CI), release.yml (sign + notarize + publish + update Homebrew cask)
 ```
 

@@ -146,7 +146,7 @@ neither download carries the other's code.
   window (see 5.7): the app icon, name, version, `What's New` (opens the changelog, see 4.7) and
   `Check for Updates…` (runs the same check as the menu item, see 4.5) actions, and a one-line
   description, with links to the
-  website ([getkayet.app](https://getkayet.app)), the source code on GitHub (`pwittchen/kayet`),
+  website ([wittchen.io/p/kayet](https://wittchen.io/p/kayet/)), the source code on GitHub (`pwittchen/kayet`),
   the open-source contributors
   ([GitHub contributors page](https://github.com/pwittchen/kayet/graphs/contributors)) and the
   author, Piotr Wittchen ([wittchen.io](https://wittchen.io)).

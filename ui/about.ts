@@ -18,7 +18,7 @@ const ACTIONS: [text: string, action: keyof Omit<AboutCallbacks, "exit">][] = [
 ];
 
 const LINKS: [text: string, href: string][] = [
-  ["Website", "https://getkayet.app"],
+  ["Website", "https://wittchen.io/p/kayet/"],
   ["Source code", "https://github.com/pwittchen/kayet"],
   ["Contributors", "https://github.com/pwittchen/kayet/graphs/contributors"],
 ];

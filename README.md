@@ -6,7 +6,7 @@
 
 the minimalistic text editor for macOS
 
-[**getkayet.app**](https://getkayet.app)
+[**wittchen.io/p/kayet**](https://wittchen.io/p/kayet/)
 
 [![Rust](https://github.com/pwittchen/kayet/actions/workflows/rust.yml/badge.svg)](https://github.com/pwittchen/kayet/actions/workflows/rust.yml)
 
@@ -25,7 +25,7 @@ the minimalistic text editor for macOS
 
 ## Installation
 
-Download the `.dmg` from [getkayet.app](https://getkayet.app) or install it with
+Download the `.dmg` from [wittchen.io/p/kayet](https://wittchen.io/p/kayet/) or install it with
 [Homebrew](https://brew.sh), which also adds the `kayet` command:
 
 ```sh
@@ -46,7 +46,7 @@ kayet .            # use the current folder as the workspace
 
 `.md` and `.txt` files can also be opened from Finder via **Open With → kayet**.
 
-The [documentation](https://getkayet.app/docs/) covers everyday use, settings, themes and shortcuts.
+The [documentation](https://wittchen.io/p/kayet/docs/) covers everyday use, settings, themes and shortcuts.
 See [SPEC.md](SPEC.md) for the full specification, [ARCH.md](ARCH.md) for the architecture
 and [ROADMAP.md](ROADMAP.md) for planned work.
 
