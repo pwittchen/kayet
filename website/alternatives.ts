@@ -569,8 +569,8 @@ function page(a: Alt): string {
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script
     defer
-    data-website-id="dfid_xoqqR7xpRSlGMprjMQ5qw"
-    data-domain="getkayet.app"
+    data-website-id="dfid_D4sN47CVgrrCRR7KCciN3"
+    data-domain="wittchen.io"
     src="https://datafa.st/js/script.js">
   </script>
 </head>
