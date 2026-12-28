@@ -2,12 +2,12 @@
 
 > kayet is a quiet, distraction-free text editor for macOS (Apple Silicon and Intel), built with Rust and Tauri 2 with a CodeMirror 6 frontend. When you are writing, the only thing on screen is your text. It is free and open source under the Apache License 2.0, with no paid tiers, no feature gating and no telemetry.
 
-- Website: https://getkayet.app
+- Website: https://wittchen.io/p/kayet/
 - Source code: https://github.com/pwittchen/kayet
 - Download for Apple Silicon: https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-aarch64.dmg (signed and notarized)
 - Download for Intel: https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-x86_64.dmg (signed and notarized)
 - Homebrew: `brew install --cask pwittchen/tap/kayet`
-- Documentation: https://getkayet.app/docs/
+- Documentation: https://wittchen.io/p/kayet/docs/
 - Specification: https://raw.githubusercontent.com/pwittchen/kayet/master/SPEC.md
 
 ## Features

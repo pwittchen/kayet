@@ -26,7 +26,7 @@ toggle.addEventListener("click", () => {
   applyMode(next);
 });
 
-// Install command: a click copies it (DataFast counts the click through data-fast-goal).
+// Install command: a click copies it.
 document.querySelectorAll(".install-cmd").forEach((button) => {
   const label = button.ariaLabel;
   let timer;

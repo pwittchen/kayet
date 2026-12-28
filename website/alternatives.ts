@@ -3,7 +3,7 @@
 // Keep claims about other apps general and verifiable; prices and features change.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 
-const SITE = "https://getkayet.app";
+const SITE = "https://wittchen.io/p/kayet";
 const DMG = "https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-aarch64.dmg";
 const DMG_INTEL = "https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-x86_64.dmg";
 
@@ -502,8 +502,8 @@ const APPLE = `<svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d
 
 const COPY_ICONS = `<svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 4.5"/></svg>`;
 
-const installCommand = (location: string, classes = "") =>
-  `<button class="install-cmd${classes}" type="button" aria-label="Copy the Homebrew install command" data-fast-goal="copy_brew_command" data-fast-goal-location="${location}"><code>brew install --cask pwittchen/tap/kayet</code>${COPY_ICONS}</button>`;
+const INSTALL_COMMAND =
+  `<button class="install-cmd" type="button" aria-label="Copy the Homebrew install command"><code>brew install --cask pwittchen/tap/kayet</code>${COPY_ICONS}</button>`;
 const GITHUB = `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>`;
 
 function page(a: Alt): string {
@@ -520,7 +520,7 @@ function page(a: Alt): string {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: "kayet",
-      url: SITE,
+      url: `${SITE}/`,
       applicationCategory: "ProductivityApplication",
       operatingSystem: "macOS (Apple Silicon, Intel)",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -597,8 +597,8 @@ function page(a: Alt): string {
       <h1>The free, open-source ${a.name} alternative for Mac.</h1>
       <p class="hero-lead">${esc(a.lead)}</p>
       <div class="cta">
-        <a class="btn-primary" href="${DMG}" data-fast-goal="download" data-fast-goal-location="${a.slug}-hero">${APPLE}Download kayet</a>
-        ${installCommand(`${a.slug}-hero`)}
+        <a class="btn-primary" href="${DMG}">${APPLE}Download kayet</a>
+        ${INSTALL_COMMAND}
       </div>
       <p class="note"><a href="/">See all features</a></p>
     </section>
@@ -647,10 +647,10 @@ ${a.faq.map(([q, ans]) => `        <div><h3>${q}</h3><p>${esc(ans)}</p></div>`).
     <section class="download">
       <h2>Just you and your text.</h2>
       <div class="cta">
-        <a class="btn-primary" href="${DMG}" data-fast-goal="download" data-fast-goal-location="${a.slug}-footer">${APPLE}Download for Mac</a>
-        ${installCommand(`${a.slug}-footer`)}
+        <a class="btn-primary" href="${DMG}">${APPLE}Download for Mac</a>
+        ${INSTALL_COMMAND}
       </div>
-      <p class="note">On an Intel Mac? <a href="${DMG_INTEL}" data-fast-goal="download_intel" data-fast-goal-location="${a.slug}-footer-intel">Download for Intel</a> · <a href="https://github.com/pwittchen/kayet/releases">release notes</a></p>
+      <p class="note">On an Intel Mac? <a href="${DMG_INTEL}">Download for Intel</a> · <a href="https://github.com/pwittchen/kayet/releases">release notes</a></p>
     </section>
 
     <section class="alt-section alt-more">
@@ -696,11 +696,11 @@ ${footerAlternatives("          ")}
         </ul>
         <p class="footer-title">More apps</p>
         <ul>
-          <li><a href="https://horin.app/" target="_blank" rel="noopener">horin — calendar</a></li>
-          <li><a href="https://getnodio.app/" target="_blank" rel="noopener">nodio — notes</a></li>
-          <li><a href="https://noxterminal.app/" target="_blank" rel="noopener">nox — terminal</a></li>
+          <li><a href="https://wittchen.io/p/horin/" target="_blank" rel="noopener">horin — calendar</a></li>
+          <li><a href="https://wittchen.io/p/nodio/" target="_blank" rel="noopener">nodio — notes</a></li>
+          <li><a href="https://wittchen.io/p/nox/" target="_blank" rel="noopener">nox — terminal</a></li>
           <li><a href="https://zoramail.app/" target="_blank" rel="noopener">zora — email</a></li>
-          <li><a href="https://aictl.app/" target="_blank" rel="noopener">aictl — AI agent</a></li>
+          <li><a href="https://wittchen.io/p/aictl/" target="_blank" rel="noopener">aictl — AI agent</a></li>
         </ul>
         <p class="footer-title">For AI Agents</p>
         <ul>
