@@ -581,6 +581,7 @@ function page(a: Alt): string {
       <span>kayet</span>
     </a>
     <nav class="nav-links">
+      <a href="/docs/">Docs</a>
       <a href="https://github.com/pwittchen/kayet" aria-label="GitHub">${GITHUB}</a>
       <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
         <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
@@ -674,6 +675,12 @@ ${a.faq.map(([q, ans]) => `        <div><h3>${q}</h3><p>${esc(ans)}</p></div>`).
           <li><a href="https://github.com/pwittchen/kayet">GitHub</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
+        <p class="footer-title">Docs</p>
+        <ul>
+          <li><a href="/docs/">Using kayet</a></li>
+          <li><a href="/docs/settings/">Settings &amp; themes</a></li>
+          <li><a href="/docs/shortcuts/">Keyboard shortcuts</a></li>
+        </ul>
       </div>
       <div class="footer-col footer-col-wide">
         <p class="footer-title">Alternative to</p>
@@ -720,7 +727,7 @@ mkdirSync(dir);
 for (const a of ALTS) writeFileSync(`${dir}${a.slug}.html`, page(a));
 console.log(`Generated ${ALTS.length} alternative pages in alternatives/`);
 
-const pages = ["/", "/privacy.html", ...ALTS.map((a) => `/alternatives/${a.slug}.html`)];
+const pages = ["/", "/docs/", "/docs/settings/", "/docs/shortcuts/", "/privacy.html", ...ALTS.map((a) => `/alternatives/${a.slug}.html`)];
 writeFileSync(
   new URL("./sitemap.xml", import.meta.url).pathname,
   `<?xml version="1.0" encoding="UTF-8"?>

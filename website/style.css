@@ -493,6 +493,11 @@ kbd {
 }
 
 /* ---- narrow screens ---- */
+/* The top menu keeps docs and install; the features are a scroll away. */
+@media (max-width: 420px) {
+  .nav-links a[href$="#features"] { display: none; }
+}
+
 @media (max-width: 800px) {
   .window-body { min-height: 0; font-size: 13px; }
   .window-controls { display: none; }

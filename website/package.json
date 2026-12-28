@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun alternatives.ts && bun --hot ./index.html ./privacy.html ./alternatives/*.html",
-    "build": "bun alternatives.ts && bun build ./index.html ./privacy.html ./alternatives/*.html --outdir=dist --minify && cp llms.txt llms-full.txt robots.txt sitemap.xml og-image.png favicon.ico dist/",
+    "dev": "bun alternatives.ts && bun --hot ./dev.ts",
+    "build": "bun alternatives.ts && bun build ./index.html ./privacy.html ./docs/index.html ./docs/settings/index.html ./docs/shortcuts/index.html ./alternatives/*.html --outdir=dist --minify --chunk-naming='[dir]/[name]-[hash].[ext]' && cp llms.txt llms-full.txt robots.txt sitemap.xml og-image.png favicon.ico dist/",
     "preview": "bun run build && bun ./serve.ts"
   }
 }

@@ -7,6 +7,9 @@ kayet edits plain text, Markdown and source code. It offers a live Markdown prev
 ## Docs
 
 - [Full description](https://getkayet.app/llms-full.txt): features, keyboard shortcuts and configuration in one plain-text file
+- [Using kayet](https://getkayet.app/docs/): files and tabs, workspace, search, Markdown, slides, export, code editing and troubleshooting
+- [Settings & themes](https://getkayet.app/docs/settings/): every setting, the bundled themes and how to make one
+- [Keyboard shortcuts](https://getkayet.app/docs/shortcuts/): all shortcuts
 - [README](https://raw.githubusercontent.com/pwittchen/kayet/master/README.md): overview, opening files from the terminal, development setup
 - [Specification](https://raw.githubusercontent.com/pwittchen/kayet/master/SPEC.md): the source of truth for product behavior and design
 - [Roadmap](https://raw.githubusercontent.com/pwittchen/kayet/master/ROADMAP.md): planned work

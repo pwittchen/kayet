@@ -46,6 +46,7 @@ kayet .            # use the current folder as the workspace
 
 `.md` and `.txt` files can also be opened from Finder via **Open With → kayet**.
 
+The [documentation](https://getkayet.app/docs/) covers everyday use, settings, themes and shortcuts.
 See [SPEC.md](SPEC.md) for the full specification, [ARCH.md](ARCH.md) for the architecture
 and [ROADMAP.md](ROADMAP.md) for planned work.
 

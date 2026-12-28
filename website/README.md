@@ -1,6 +1,6 @@
 # kayet website
 
-Static landing page, served and bundled with [Bun](https://bun.sh).
+Static landing page and docs, served and bundled with [Bun](https://bun.sh).
 
 ```sh
 bun run dev       # dev server with hot reload (http://localhost:3000)
@@ -10,8 +10,16 @@ bun run preview   # build, then serve dist/ (PORT env var, default 3000)
 
 Look: minimal, on the app's own colours (mirrors `ui/theme.css`; `--line` is only a neutral overlay for
 hairlines), like the nox site: plain type, one filled button, no feature cards, glows or scroll
-effects. The window preview is the only animation. The landing page stays short and links to SPEC.md
-for the shortcuts and the configuration.
+effects. The window preview is the only animation. The landing page stays short and links to the
+docs for the shortcuts and the configuration.
+
+`docs/` holds the docs pages: `/docs/` (using kayet), `/docs/settings/` (settings and themes) and
+`/docs/shortcuts/`, with their own `docs.css` on top of `style.css`. The top menu, the footer and the
+list of docs pages are copied into every page: change them all. Keep the settings in sync with
+SPEC.md §10 and `core/src/config.rs`, the themes with §9 and the shortcuts with §12. The search
+(`docs.js`) reads the text of all docs pages, so new sections and table rows are found once they have
+an `id`. The links beside the text have to be in the order of the sections. A new page also goes into
+`dev.ts`, the `build` script and the sitemap list in `alternatives.ts`.
 
 `llms.txt` (an [llmstxt.org](https://llmstxt.org) index) and `llms-full.txt` (features, shortcuts
 and config in plain text) are copied into `dist/` as is. Keep them in sync with `index.html`.

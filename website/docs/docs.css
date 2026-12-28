@@ -1,0 +1,195 @@
+/* The docs pages: a sticky list of sections on the left, the text on the right. Tokens, nav and
+   footer come from the homepage's styles. */
+@import "../style.css";
+
+.nav-links a[aria-current="page"] { color: var(--text); }
+
+.docs {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 720px);
+  gap: 64px;
+  max-width: 1088px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- left pane: search above the sections ---- */
+.docs-side {
+  position: sticky;
+  top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  max-height: calc(100vh - 56px);
+  padding-top: 32px;
+}
+
+.d-search { position: relative; flex: none; }
+.d-search svg {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.d-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px var(--font-ui);
+  appearance: none;
+}
+.d-search input:not(:placeholder-shown) { padding-right: 10px; }
+.d-search input::placeholder { color: var(--text-muted); }
+.d-search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.d-search kbd { position: absolute; top: 6px; right: 8px; pointer-events: none; }
+.d-search input:focus ~ kbd, .d-search input:not(:placeholder-shown) ~ kbd { display: none; }
+
+.d-results { flex: 0 1 auto; min-height: 0; padding: 12px 0 32px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; font-size: 14px; }
+.d-results p { margin: 0; padding: 4px 10px; color: var(--text-muted); overflow-wrap: anywhere; }
+.d-results a { display: block; padding: 8px 10px; border-radius: 6px; color: var(--text); line-height: 1.4; }
+.d-results a:hover, .d-results a:focus-visible { background: color-mix(in srgb, var(--text) 6%, transparent); text-decoration: none; }
+.d-results b { display: block; font-weight: 500; overflow-wrap: anywhere; }
+.d-results span { display: block; margin-top: 2px; color: var(--text-muted); font-size: 12.5px; }
+.d-results mark { background: none; color: var(--accent); }
+
+.docs-nav {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 24px 0 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font-size: 14px;
+}
+.docs-nav summary { display: none; }
+.docs-nav p { margin: 24px 0 6px; padding-left: 13px; font-size: 13px; font-weight: 600; }
+.docs-nav ul { margin: 0; padding: 0; list-style: none; }
+.docs-nav a {
+  display: block;
+  padding: 4px 12px;
+  border-left: 1px solid var(--border);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.docs-nav a:hover { color: var(--text); text-decoration: none; }
+.docs-nav .d-pages { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.docs-nav .d-pages a { padding: 6px 12px; border-left: 0; border-radius: 6px; }
+.docs-nav .d-pages a:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.docs-nav .d-pages a[aria-current] { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.docs-nav .d-pages + p { margin-top: 0; }
+.docs-nav a[aria-current] { border-left-color: var(--accent); color: var(--text); font-weight: 500; }
+
+/* ---- text ---- */
+.docs-main { padding: 40px 0 112px; font-size: 16px; line-height: 1.65; }
+.docs-main h1 { font-size: 38px; line-height: 1.15; letter-spacing: -0.035em; }
+.docs-main .d-lead { margin: 14px 0 0; color: var(--text-muted); font-size: 18px; line-height: 1.55; }
+.docs-main h2 { margin: 56px 0 12px; font-size: 24px; }
+.docs-main h3 { margin: 32px 0 8px; font-size: 17px; }
+.docs-main h2, .docs-main h3, .d-ref tr { scroll-margin-top: 24px; }
+.docs-main p { margin: 0 0 14px; }
+.docs-main ol, .docs-main ul { margin: 0 0 14px; padding-left: 22px; }
+.docs-main li { margin-bottom: 6px; padding-left: 4px; }
+.docs-main li::marker { color: var(--text-muted); }
+.docs-main strong { font-weight: 600; }
+.docs-main p a, .docs-main li a, .docs-main td a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--text) 30%, transparent);
+  text-underline-offset: 3px;
+}
+.docs-main p a:hover, .docs-main li a:hover, .docs-main td a:hover { text-decoration-color: currentColor; }
+.docs-main code { font: 0.88em var(--font-mono); letter-spacing: 0; }
+.docs-main :not(pre) > code { padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--text) 6%, transparent); overflow-wrap: break-word; }
+
+.d-anchor { margin-left: 8px; color: var(--text-muted); font-weight: 400; opacity: 0; }
+:is(h2, h3):hover > .d-anchor, .d-anchor:focus-visible { opacity: 1; }
+.d-anchor:hover { text-decoration: none; color: var(--text); }
+
+.d-note { margin: 18px 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font-size: 15px; }
+.d-note p { margin: 0; }
+
+.d-code { position: relative; margin: 0 0 16px; }
+.docs-main pre {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  /* Long lines wrap, so nothing hides behind the copy button. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  font: 13px/1.7 var(--font-mono);
+  letter-spacing: 0;
+}
+.d-code pre { margin: 0; padding-right: 72px; }
+.docs-main pre code { font-size: 1em; }
+.d-copy {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font: 12px var(--font-ui);
+  cursor: pointer;
+}
+.d-copy:hover { color: var(--text); }
+.d-copy:focus-visible, .docs-nav :focus-visible, .d-results a:focus-visible, .docs-main a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.d-table { margin: 0 0 18px; overflow-x: auto; }
+.d-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.d-table th { color: var(--text-muted); font-size: 13px; font-weight: 500; text-align: left; }
+.d-table th, .d-table td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.d-ref tr:target { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+/* Options such as `--days N` stay in one piece. */
+.d-table td code { white-space: nowrap; }
+.docs-main kbd { padding: 1px 6px; font-size: 0.82em; white-space: nowrap; }
+.d-keys td:last-child { width: 40%; }
+
+.docs-main .d-edit { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; }
+
+/* ---- narrow screens: the sections fold into a menu above the text ---- */
+@media (max-width: 860px) {
+  .docs { display: block; }
+  .docs-side { position: static; max-height: none; padding-top: 24px; }
+  /* 16px, or iOS zooms in when the field gets focus. */
+  .d-search input { height: 42px; font-size: 16px; }
+  .d-search svg { top: 13px; }
+  .d-search kbd { display: none; }
+  .d-results { max-height: 60vh; padding-bottom: 12px; }
+  .docs-nav {
+    margin-top: 12px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .docs-nav summary { display: list-item; padding: 11px 16px; font-weight: 500; cursor: pointer; }
+  .docs-nav nav { padding: 4px 16px 16px; }
+  .docs-nav a { padding-block: 7px; }
+  .docs-main { padding-top: 32px; }
+  .docs-main h1 { font-size: 32px; }
+}
+
+/* Reference rows: the key and any default on one line, what it does below. */
+@media (max-width: 600px) {
+  .d-ref thead { display: none; }
+  .d-ref tr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .d-ref tbody, .d-ref table { display: block; }
+  .d-ref td { padding: 0; border: 0; }
+  .d-ref td:last-child { flex: 0 0 100%; }
+  /* A shortcut stays beside its action. */
+  .d-keys td:last-child { flex: none; width: auto; }
+}
