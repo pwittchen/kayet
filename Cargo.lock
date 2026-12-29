@@ -1934,7 +1934,7 @@ dependencies = [
 
 [[package]]
 name = "kayet"
-version = "0.17.2"
+version = "0.17.3"
 dependencies = [
  "ammonia",
  "dirs 6.0.0",
